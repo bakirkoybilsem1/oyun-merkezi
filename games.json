@@ -741,5 +741,158 @@
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
+  },
+  {
+    "slug": "ac",
+    "name": "Yönlendiriliyor…",
+    "emoji": "🌟",
+    "colors": [
+      "#134e5e",
+      "#71b280"
+    ]
+  },
+  {
+    "slug": "ben-yazarim-o-da-soyler",
+    "name": "Gelişmiş Sesli Okuyucu",
+    "emoji": "💥",
+    "colors": [
+      "#FC5C7D",
+      "#6A82FB"
+    ]
+  },
+  {
+    "slug": "deniz-zombi",
+    "name": "deniz zombi",
+    "emoji": "🏰",
+    "colors": [
+      "#43C6AC",
+      "#F8FFAE"
+    ]
+  },
+  {
+    "slug": "doruk-i-le-uzay-la-sonsuz-ucus",
+    "name": "Doruk ile Uzay: Sonsuz Uçuş",
+    "emoji": "🦕",
+    "colors": [
+      "#4568DC",
+      "#B06AB3"
+    ]
+  },
+  {
+    "slug": "efe-nin-dunyasi",
+    "name": "Brawl Stars 3v3 Arena",
+    "emoji": "🌍",
+    "colors": [
+      "#FF416C",
+      "#FF4B2B"
+    ]
+  },
+  {
+    "slug": "eren-tower-defense",
+    "name": "Stratejik Tower Defense - Fix Sürümü",
+    "emoji": "🛸",
+    "colors": [
+      "#12c2e9",
+      "#f64f59"
+    ]
+  },
+  {
+    "slug": "eymen-arena",
+    "name": "Eymen Arena",
+    "emoji": "⚒️",
+    "colors": [
+      "#c471ed",
+      "#12c2e9"
+    ]
+  },
+  {
+    "slug": "eymen-engine",
+    "name": "Eymen ENGINE",
+    "emoji": "🎮",
+    "colors": [
+      "#FF6B6B",
+      "#FF8E53"
+    ]
+  },
+  {
+    "slug": "eymen-kral",
+    "name": "KRAL MINECRAFT v6.1 - Yavaş Zaman",
+    "emoji": "🏎️",
+    "colors": [
+      "#4ECDC4",
+      "#44A08D"
+    ]
+  },
+  {
+    "slug": "eymen-zombi-defans",
+    "name": "Zombi Defans: 30 Günlük Savaş",
+    "emoji": "🚀",
+    "colors": [
+      "#FCCB90",
+      "#D57EEB"
+    ]
+  },
+  {
+    "slug": "eymen-zombi-guncelleme",
+    "name": "Eymen Zombi (Güncelleme)",
+    "emoji": "🎯",
+    "colors": [
+      "#96FBC4",
+      "#F9F586"
+    ]
+  },
+  {
+    "slug": "gokce-nin-sisli-vadisi",
+    "name": "Sisli Vadi: Lale'nin Kurtulusu",
+    "emoji": "🚁",
+    "colors": [
+      "#FBC2EB",
+      "#A6C1EE"
+    ]
+  },
+  {
+    "slug": "gokcegul-sisli-vadi",
+    "name": "gokcegul sisli vadi",
+    "emoji": "🥔",
+    "colors": [
+      "#FDDB92",
+      "#D1FDFF"
+    ]
+  },
+  {
+    "slug": "kapaklar",
+    "name": "kapaklar",
+    "emoji": "🏙️",
+    "colors": [
+      "#E0C3FC",
+      "#8EC5FC"
+    ]
+  },
+  {
+    "slug": "lib",
+    "name": "lib",
+    "emoji": "🍌",
+    "colors": [
+      "#f7971e",
+      "#ffd200"
+    ]
+  },
+  {
+    "slug": "rise-of-kingdoms-mert",
+    "name": "Kingdom Strategy Web",
+    "emoji": "🧟",
+    "colors": [
+      "#134e5e",
+      "#71b280"
+    ]
+  },
+  {
+    "slug": "yanki-takimadalari",
+    "name": "Yankı Takımadaları",
+    "emoji": "⚔️",
+    "colors": [
+      "#FC5C7D",
+      "#6A82FB"
+    ]
   }
 ]
