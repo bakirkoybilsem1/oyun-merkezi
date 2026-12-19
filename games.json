@@ -655,5 +655,14 @@
       "#FF416C",
       "#FF4B2B"
     ]
+  },
+  {
+    "slug": "yanki-takimadalari",
+    "name": "Yankı Takımadaları",
+    "emoji": "🌟",
+    "colors": [
+      "#12c2e9",
+      "#f64f59"
+    ]
   }
 ]
