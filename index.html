@@ -126,6 +126,49 @@ footer{border-top:1px solid var(--line);color:var(--soft);text-align:center;padd
 </div>
 <footer>Bakırköy BİLSEM Dijital Oyun Tasarlama Atölyesi · Oyunlar öğrencilerimizin emeğidir.</footer>
 
+
+<style>
+.fikirBtn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;min-height:52px;border:0;border-radius:999px;padding:0 26px;font:700 18px Fredoka,Nunito,sans-serif;color:#173300;background:linear-gradient(135deg,#ffe600,#44dd44);box-shadow:0 0 0 6px rgba(0,0,0,.35),0 10px 30px rgba(68,221,68,.35);cursor:pointer}
+.fikirBtn:hover{filter:brightness(1.06)}
+#fikir{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(5,4,20,.7);backdrop-filter:blur(6px);overflow:auto}
+#fikir.on{display:grid}
+.fk{width:min(560px,100%);background:#182424;border:2px solid #6bcf3a;border-radius:26px;padding:24px;color:#eef;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.fk .bas{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fk h2{font-size:30px;color:#b6ff5c;text-shadow:0 0 18px rgba(150,255,80,.45)}
+.fk .x{background:none;border:0;color:#9aa;font-size:30px;cursor:pointer;min-width:44px;min-height:44px}
+.fk label{display:block;font:600 17px Fredoka,Nunito,sans-serif;margin:18px 0 8px}
+.fk label small{color:#8a9a9a;font-weight:500}
+.fk input,.fk textarea{width:100%;border-radius:16px;border:2px solid #3b4d4d;background:#243232;color:#fff;padding:14px 16px;font:16px Nunito,sans-serif}
+.fk textarea{min-height:96px;resize:vertical}
+.fk .og{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;padding:2px}
+.fk .og button{border:1px solid #3b4d4d;background:#243232;color:#dde;border-radius:999px;padding:6px 12px;font:700 14px Nunito,sans-serif;cursor:pointer}
+.fk .og button.sec{background:#b6ff5c;color:#173300;border-color:#b6ff5c}
+.fk .gon{margin-top:22px;width:100%;min-height:58px;border:0;border-radius:18px;font:700 20px Fredoka,Nunito,sans-serif;color:#173300;background:linear-gradient(135deg,#ffe600,#44dd44);cursor:pointer}
+.fk .gon:disabled{background:#2f3d3d;color:#7a8a8a;cursor:not-allowed}
+.fk .not{margin-top:10px;font-weight:700;text-align:center;min-height:22px}
+.fk .tesekkur{text-align:center;padding:30px 0}
+.fk .tesekkur div{font-size:64px}
+footer{padding-bottom:90px}
+</style>
+<button class="fikirBtn" id="fikirAc">💡 Bir Fikrim Var!</button>
+<div id="fikir" role="dialog" aria-modal="true" aria-labelledby="fkBaslik">
+  <form class="fk" id="fkForm" novalidate>
+    <div class="bas"><h2 id="fkBaslik">💡 Bir Fikrim Var!</h2><button type="button" class="x" id="fikirKapat" aria-label="Kapat">✕</button></div>
+    <div id="fkIc">
+      <label for="fkAd">1. Adın ve sınıfın <small>(soyadını yazmana gerek yok)</small></label>
+      <input id="fkAd" maxlength="60" placeholder="Örneğin: Ayşe, 5-A" autocomplete="off">
+      <label>2. En çok sevdiğin oyunlar <small>(en fazla 3 tane, tıklama sırasıyla)</small></label>
+      <div class="og" id="fkOyun"></div>
+      <label for="fkIstek">3. Hangi oyunların eklenmesini istersin?</label>
+      <textarea id="fkIstek" maxlength="1000" placeholder="Eklemek istediğin oyunları yaz…"></textarea>
+      <label for="fkGorus">4. Görüş ve önerilerin</label>
+      <textarea id="fkGorus" maxlength="1500" placeholder="Düşüncelerini paylaş…"></textarea>
+      <button class="gon" id="fkGonder" disabled>🚀 Gönder</button>
+      <div class="not" id="fkNot" aria-live="polite"></div>
+    </div>
+  </form>
+</div>
+<script src="fikir-ayar.js"></script>
 <script src="oyunlar.js"></script>
 <script>
 {
@@ -179,6 +222,32 @@ function balonKapat(){$('balon').classList.remove('on');document.body.style.over
 $('balBtn').onclick=balonAc;$('balKapat').onclick=balonKapat;$('balYeni').onclick=balonKur;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('balon').classList.contains('on'))balonKapat()});
 if(location.hash==='#balon')balonAc();
+
+// ---- Bir Fikrim Var! ----
+let fkSec=[];
+function fkCiz(){$('fkOyun').innerHTML=[...L].sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(g=>{const n=fkSec.indexOf(g.ad);return `<button type="button" class="${n>=0?'sec':''}" data-ad="${esc(g.ad)}">${n>=0?(n+1)+'. ':''}${esc(g.emoji)} ${esc(g.ad)}</button>`}).join('');
+  $('fkOyun').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.ad,i=fkSec.indexOf(a);if(i>=0)fkSec.splice(i,1);else if(fkSec.length<3)fkSec.push(a);fkCiz()})}
+function fkKontrol(){$('fkGonder').disabled=!$('fkAd').value.trim()}
+function fikirAc(){fkSec=[];$('fkIc').hidden=false;$('fkNot').textContent='';fkCiz();fkKontrol();$('fikir').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('fkAd').focus(),50)}
+function fikirKapat(){$('fikir').classList.remove('on');document.body.style.overflow='';$('fikirAc').focus()}
+$('fikirAc').onclick=fikirAc;$('fikirKapat').onclick=fikirKapat;$('fkAd').oninput=fkKontrol;
+$('fikir').addEventListener('click',e=>{if(e.target.id==='fikir')fikirKapat()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fikir').classList.contains('on'))fikirKapat()});
+$('fkForm').addEventListener('submit',async e=>{
+  e.preventDefault();const A=window.FIKIR_AYAR||{};
+  if(!A.SUPABASE_URL||!A.SUPABASE_ANON){$('fkNot').style.color='#ffd23f';$('fkNot').textContent='Form henüz ayarlanmadı. Öğretmenine haber ver.';return}
+  $('fkNot').textContent='';$('fkGonder').disabled=true;$('fkGonder').textContent='Gönderiliyor…';
+  const veri={ad_soyad:$('fkAd').value.trim(),sevilen_oyun:fkSec.length?fkSec.map((o,i)=>`${i+1}. ${o}`).join(', '):null,istenen_oyunlar:$('fkIstek').value.trim()||null,gorusler:$('fkGorus').value.trim()||null};
+  try{
+    const r=await fetch(A.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/fikirler',{method:'POST',headers:{'Content-Type':'application/json',apikey:A.SUPABASE_ANON,Authorization:'Bearer '+A.SUPABASE_ANON,Prefer:'return=minimal'},body:JSON.stringify(veri)});
+    if(!r.ok)throw new Error(r.status);
+    $('fkIc').hidden=true;$('fkForm').insertAdjacentHTML('beforeend','<div class="tesekkur" id="fkOk"><div>🎉</div><h2>Teşekkürler!</h2><p>Fikrin öğretmenlerine ulaştı.</p></div>');
+    ['fkAd','fkIstek','fkGorus'].forEach(id=>$(id).value='');fkSec=[];
+    setTimeout(()=>{$('fkOk')?.remove();fikirKapat()},2600);
+  }catch(err){$('fkNot').style.color='#ff8a7a';$('fkNot').textContent='Gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.'}
+  $('fkGonder').textContent='🚀 Gönder';fkKontrol();
+});
+
 }
 </script>
 </body>
