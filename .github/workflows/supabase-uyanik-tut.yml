@@ -1,0 +1,37 @@
+name: Supabase'i Uyanık Tut
+
+# Ücretsiz Supabase projeleri 7 gün boyunca kullanılmazsa duraklatılır.
+# Bu görev 3 günde bir veritabanından küçük bir okuma yapar; böylece proje "aktif" sayılır.
+# Gerekli gizli değerler (Settings → Secrets and variables → Actions → New repository secret):
+#   SUPABASE_URL       örnek: https://xxxx.supabase.co
+#   SUPABASE_ANON_KEY  Supabase → Project Settings → API → "anon public" anahtarı
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # 3 günde bir, 09:17 (Türkiye saati)
+  workflow_dispatch:          # Actions sekmesinden elle de çalıştırılabilir
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Veritabanına küçük bir okuma isteği gönder
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::SUPABASE_URL ve SUPABASE_ANON_KEY gizli değerleri tanımlanmamış."
+            exit 1
+          fi
+          code=$(curl -s -o /tmp/cevap.txt -w "%{http_code}" \
+            "${SUPABASE_URL%/}/rest/v1/oyunlar?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "Cevap kodu: $code"
+          cat /tmp/cevap.txt; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase cevap vermedi (kod $code). Proje duraklatılmış olabilir: Supabase panelinden 'Resume project' deyin."
+            exit 1
+          fi
+          echo "Supabase uyanık ✅"
