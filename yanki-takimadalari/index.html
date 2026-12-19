@@ -71,6 +71,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .story h2{font-size:clamp(30px,4vw,42px);margin:4px 0 6px}
 .story .place{color:var(--soft);font-style:italic;margin:0 0 12px}
 .story p{margin:0 0 12px}
+.ipucu{margin-top:16px;border:2px dashed var(--gold);border-radius:14px;padding:12px 14px;background:rgba(255,211,107,.06)}
+.ipucu .row{justify-content:flex-start}
+.ipucu ol{margin:10px 0 0;padding-left:22px}.ipucu li{margin:6px 0}
+.ipucu button.hot{background:var(--gold);color:var(--bg)}
 .law{border-left:4px solid var(--glass);padding:8px 12px;background:rgba(127,227,255,.08);border-radius:0 10px 10px 0;margin-top:14px}
 .stage{background:#0d0f2e;border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .stage h3{font-size:24px;color:var(--glass)}
@@ -141,7 +145,7 @@ const CH=[
 {t:'Uğultu\'nun Kalbi',pl:'Kalenin içi. Ortasında, binlerce kavanozdan örülmüş bir tahtın üstünde Seda oturur.',p:['Seda artık bir insandan çok bir arşive benzer. Bedeni, topladığı seslerin ışığıyla yarı saydamdır. Lal\'i tanımaz, çünkü Lal\'in hiç sesi olmadı ve Seda dünyayı artık yalnızca seslerle tanır.','Tahtın çevresindeki kavanozlar çatlamaya başlar. Dışarıda adalar birer birer alçalmaktadır. Hangi seslerin serbest kalacağına Lal karar vermelidir. Kahkahalar, ninniler ve adlar adaları yükseltir. Kırıcı sözler ise ağırlaştırır.'],law:'Her şey birlikte çalınır. İyi sesleri serbest bırak, kırıcı sözleri anıtta tut. Adalar yükselmeli.',g:'jars'}
 ];
 
-let S={ch:0,done:[],c:{}},KEYH=null;
+let S={ch:0,done:[],c:{}},KEYH=null,hata5=0;
 addEventListener('keydown',e=>KEYH&&KEYH(e));
 function save(){try{localStorage.setItem('yanki-v1',JSON.stringify(S))}catch(e){}}
 
@@ -152,12 +156,17 @@ function dots(){
 function openCh(i){
   S.ch=i;save();$('title').style.display='none';$('play').style.display='grid';dots();
   const c=CH[i];
-  $('story').innerHTML=`<small>${i+1}. Bölüm</small><h2>${c.t}</h2><p class="place">${c.pl}</p>${c.p.map(x=>`<p>${x}</p>`).join('')}<div class="law"><b>Dünyanın yeni yasası:</b> ${c.law}</div>`;
+  $('story').innerHTML=`<small>${i+1}. Bölüm</small><h2>${c.t}</h2><p class="place">${c.pl}</p>${c.p.map(x=>`<p>${x}</p>`).join('')}<div class="law"><b>Dünyanın yeni yasası:</b> ${c.law}</div><div class="ipucu"><div class="row"><button class="hot" id="ipBtn">💡 İpucu al</button><button class="alt" id="atla" hidden>Bu bölümü geç ⏭</button></div><ol id="ipList"></ol></div>`;
+  let ip=0;
+  $('ipBtn').onclick=()=>{if(ip<IPUCU[i].length){$('ipList').insertAdjacentHTML('beforeend',`<li>${IPUCU[i][ip]}</li>`);ip++}
+    if(ip>=IPUCU[i].length){$('ipBtn').disabled=true;$('ipBtn').textContent='Tüm ipuçları açıldı';$('atla').hidden=false}else $('ipBtn').textContent=`💡 Bir ipucu daha (${ip}/${IPUCU[i].length})`};
+  $('atla').onclick=()=>{KEYH=null;afterGame(i)};
   const st=$('stage');st.innerHTML='';KEYH=null;
   G[c.g](st,()=>afterGame(i));
   scrollTo({top:0,behavior:'smooth'});
 }
 function afterGame(i){
+  if(S.ch!==i)return; // oyuncu bu arada başka bölüme geçtiyse eski bölümün sonu yeni ekranı bozmasın
   const c=CH[i],st=$('stage');
   if(c.choice){
     const ch=c.choice;
@@ -165,6 +174,7 @@ function afterGame(i){
     $('ca').onclick=()=>{S.c[ch.k]=true;complete(i)};$('cb').onclick=()=>{S.c[ch.k]=false;complete(i)};
   }else complete(i);
 }
+const IPUCU=[["Desen başlamadan pedlerin numaralarını içinden say: 1, 3, 2 gibi.", "Takılırsan \"Deseni tekrar göster\"e bas; desen değişmez, aynı kalır.", "Klavyede 1 2 3 4 tuşlarıyla basmak fareden daha kolay olabilir."], ["Yeşil yosun kareleri sessizdir. Mümkün olduğunca yosunlardan yürü.", "Sessiz yol: önce sol kenardan yukarı çık, sonra yosunları takip ederek sağa ilerle.", "Tam yol: ↑ ↑ ↑ · → → · ↑ ↑ · → → → · ↓ · → → · ↑ · →  Kurtlar yaklaşırsa \"Yankı at\" ile uzak bir ağaca tıkla."], ["Yankın senin hareketlerini 10 tur sonra aynen tekrarlar. Levhaya önce sen gitmelisin.", "Mor levhaya çık ve orada \"Bekle\"ye 4 kez bas. Yankın da levhada o kadar bekleyecek.", "Tam çözüm: ↑ ↑ · Bekle × 4 · ↓ ↓ · → × 6. Yankın levhadayken kapı açık olur."], ["Kovalamacada Zil'in geçtiği kareleri kafanda bir çizgi gibi düşün.", "Takasta ritmin hiç bitmez: Balıkçı'dan istediğin kadar Dalga sesi alabilirsin.", "Sıra: Balıkçı → Kuşçu → Ninni satıcısı → Fal kadını (Kahkaha), sonra Balıkçı → Kuşçu → Saatçi (Saat tıkırtısı)."], ["İpuçları hikâyedeki karakterleri anlatıyor. Ninni söyleyen kadın kimdi?", "Adlar: SE·DA, KAŞ·MER, TI·NI, Dİ·ZİN·Cİ.", "Son kapıda Zil'in adı: Z · İ · L."], ["Acele etme! Peş peşe hızlı basmak seni aşağı iter.", "Çubuk yeşil bölgeye girene kadar bekle, girince yalnızca bir kez bas.", "Ejder bölümünde gözünü çubuğa dik; her yeşilde bir kez vur, sonra bir sonraki yeşili bekle."], ["Yönler ters: sağa gitmek için ← tuşuna, aşağı inmek için ↑ tuşuna bas.", "Kesik çizgili boşluğun yanına gelince \"Dur\"a bas, köprü belirir.", "Tam yol: ← · Dur · ← ← ← · ↑ ↑ · Dur · ↑ ↑"], ["Sevindiren sesleri serbest bırak; kırıcı, üzücü sözleri anıtta tut.", "\"Yapamazsın\", \"istemiyoruz\" gibi sözler, alaycı gülüş ve kapı çarpması anıta gider.", "Emin değilsen düşün: bu sesi duymak birini mutlu eder mi?"]];
 const CLOSE=['Lal arkasına baktığında, doğduğu ada bulutların arasında küçülerek kayboluyordu.','Ormanın kenarında Tını, Lal\'in hiç vurmadığı bir ritmi tekrarladı: çok eski, çok yumuşak bir ninni.','Odadan çıkarken son yankı geride kaldı. Dudakları kıpırdadı ve bir an için Lal\'in hiç duymadığı bir ses çıktı: kendi sesi.','Zil, kendi en değerli sesini Kaşmer\'e uzattı. "Bu kadar. Gidin." Neden yaptığını söylemedi.','Ama Baş Dizinci bir bedel istedi: Lal artık kayıtlıydı. Parmak uçlarında ilk kez soğuk bir hissizlik duydu.','Fırtına dindiğinde, bulutların üstünde ses camından yapılmış, bembeyaz ve sessiz bir kale göründü.','Kalenin kapısı açıldı. İçeriden yalnızca, çok uzun zamandır konuşmamış birinin yorgun nefesi geliyordu.'];
 function complete(i){
   if(!S.done.includes(i))S.done.push(i);save();dots();
@@ -188,16 +198,18 @@ const msg=(el,t,k)=>{el.className='msg '+(k||'');el.textContent=t};
 const G={
 // 1. Ritim hafızası
 rhythm(st,done){
-  const L=[3,4,5,6,7];let r=0,seq=[],inp=[],lock=true,lives=3;
-  st.innerHTML=`<h3>Kopan adadan kaç</h3><p>Pedlerin yandığı deseni izle, sonra aynı sırayla bas. Her doğru desen köprüye bir basamak ekler. 3 hata yaparsan baştan başlarsın.</p><div class="hud"><span>Basamak <b id="r1">0</b>/5</span><span>Can <b id="l1">3</b></span></div><div class="bridge" id="br"></div><div class="pads" id="pd">${[0,1,2,3].map(i=>`<button class="pad" data-i="${i}" aria-label="Ped ${i+1}"></button>`).join('')}</div><div class="msg" id="m1"></div><div class="row"><button class="hot" id="go1">Deseni göster</button></div>`;
+  const L=[3,3,4,4,5];let r=0,seq=[],inp=[],lock=true,lives=3;
+  st.innerHTML=`<h3>Kopan adadan kaç</h3><p>Renkli pedlerin yandığı sırayı izle, sonra aynı sırayla bas. Klavyede 1 2 3 4 tuşlarını da kullanabilirsin. Her doğru desen köprüye bir basamak ekler. Yanılırsan aynı desen yeniden gösterilir.</p><div class="hud"><span>Basamak <b id="r1">0</b>/5</span><span>Can <b id="l1">3</b></span></div><div class="bridge" id="br"></div><div class="pads" id="pd">${[0,1,2,3].map(i=>`<button class="pad" data-i="${i}" aria-label="Ped ${i+1}" style="border-color:${['#ff7a6b','#ffd36b','#5fd08a','#7fe3ff'][i]};color:${['#ff7a6b','#ffd36b','#5fd08a','#7fe3ff'][i]};font:800 28px Nunito,sans-serif">${i+1}</button>`).join('')}</div><div class="msg" id="m1"></div><div class="row"><button class="hot" id="go1">Deseni göster</button></div>`;
   const pads=[...st.querySelectorAll('.pad')];
   const br=()=>{$('br').innerHTML=L.map((_,i)=>`<i class="${i<r?'on':''}"></i>`).join('');$('r1').textContent=r;$('l1').textContent=lives};br();
-  const flash=async i=>{pads[i].classList.add('lit');await sleep(Math.max(220,420-r*40));pads[i].classList.remove('lit');await sleep(120)};
-  const play=async()=>{lock=true;$('go1').disabled=true;msg($('m1'),'İzle...');seq=Array.from({length:L[r]},()=>Math.floor(Math.random()*4));inp=[];await sleep(400);for(const i of seq)await flash(i);lock=false;msg($('m1'),'Şimdi sen vur!')};
-  pads.forEach(p=>p.onclick=async()=>{if(lock)return;const i=+p.dataset.i;flash(i);inp.push(i);const k=inp.length-1;
-    if(seq[k]!==i){lock=true;lives--;br();if(lives<=0){r=0;lives=3;br();msg($('m1'),'Köprü tamamen dağıldı. Baştan!','r')}else msg($('m1'),'Ritim bozuldu, basamak dağıldı. Desen yeniden geliyor.','r');$('go1').disabled=false;return}
-    if(inp.length===seq.length){lock=true;r++;br();if(r>=L.length){msg($('m1'),'Tını seninle birlikte vurdu, iki katlı köprü kuruldu!','g');await sleep(900);done()}else{msg($('m1'),'Basamak sağlam!','g');$('go1').disabled=false}}});
-  $('go1').onclick=play;
+  const PC=['#ff7a6b','#ffd36b','#5fd08a','#7fe3ff'];const flash=async(i,ms=650)=>{pads[i].classList.add('lit');pads[i].style.background=PC[i];await sleep(ms);pads[i].classList.remove('lit');pads[i].style.background='';await sleep(220)};
+  const play=async(ayni)=>{lock=true;$('go1').disabled=true;msg($('m1'),'İzle...');if(!ayni||!seq.length)seq=Array.from({length:L[r]},()=>Math.floor(Math.random()*4));inp=[];await sleep(400);for(const i of seq)await flash(i);lock=false;$('go1').disabled=false;$('go1').textContent='Deseni tekrar göster';msg($('m1'),'Şimdi sen vur!')};
+  const bas=async i=>{if(lock)return;flash(i,250);inp.push(i);const k=inp.length-1;
+    if(seq[k]!==i){lock=true;lives--;if(lives<=0){if(r>0)r--;lives=3;msg($('m1'),'Bir basamak dağıldı ama Tını yanında. Aynı desen yeniden geliyor.','r')}else msg($('m1'),'Olmadı, aynı desen yeniden geliyor. İyice izle!','r');br();await sleep(1100);play(true);return}
+    if(inp.length===seq.length){lock=true;r++;br();if(r>=L.length){msg($('m1'),'Tını seninle birlikte vurdu, iki katlı köprü kuruldu!','g');await sleep(900);done()}else{msg($('m1'),'Basamak sağlam! Sıradaki desen geliyor.','g');await sleep(1000);play(false)}}};
+  pads.forEach(p=>p.onclick=()=>bas(+p.dataset.i));
+  KEYH=e=>{if(!$('pd'))return;const n='1234'.indexOf(e.key);if(n>=0){e.preventDefault();bas(n)}};
+  $('go1').onclick=()=>play(true);
 },
 // 2. Gizlilik
 stealth(st,done){
@@ -279,8 +291,8 @@ market(st,done){
 archive(st,done){
   const D=[['Adalara ninni söyleyen kadın',['SE','DA']],['Çarşının lordu',['KAŞ','MER']],['Cebindeki çan',['TI','NI']],['Arşivin bekçisi',['Dİ','ZİN','Cİ']]];
   const pool=shuffle(['SE','DA','KAŞ','MER','TI','NI','Dİ','ZİN','Cİ','LAL','SU','KU','YAN','KI']);
-  let d=0,cur=[],zil=['Z','İ','L'],tl=80,tim;
-  st.innerHTML=`<h3>Hece kapıları</h3><p>Her kapı bir adla açılır. İpucuna uyan adı hecelerinden kur. Her hata ve her 20 saniye Zil'in adından bir harf siler. Adı tamamen silinirse Dizinciler onu alır.</p><div class="hud"><span>Zil'in adı: <b id="zn">ZİL</b></span><span>Süre <b id="tl">80</b></span><span>Kapı <b id="dn">1</b>/5</span></div><div class="door" id="dr"></div><div class="syl" id="sy"></div><div class="msg" id="m5"></div><div class="row"><button class="alt" id="cl5">Temizle</button></div>`;
+  let d=0,cur=[],zil=['Z','İ','L'],tl=150,tim;
+  st.innerHTML=`<h3>Hece kapıları</h3><p>Her kapı bir adla açılır. İpucuna uyan adı hecelerinden kur. Her 2 hata ve her 50 saniye Zil'in adından bir harf siler. Adı tamamen silinirse Dizinciler onu alır.</p><div class="hud"><span>Zil'in adı: <b id="zn">ZİL</b></span><span>Süre <b id="tl">150</b></span><span>Kapı <b id="dn">1</b>/5</span></div><div class="door" id="dr"></div><div class="syl" id="sy"></div><div class="msg" id="m5"></div><div class="row"><button class="alt" id="cl5">Temizle</button></div>`;
   const zn=()=>$('zn').textContent=zil.join('')||'—';
   const fail=()=>{clearInterval(tim);msg($('m5'),'Zil\'in adı silindi, Dizinciler onu kavanoza kapattı! Baştan dene.','r');setTimeout(()=>G.archive(st,done),1400)};
   const hit=()=>{zil.pop();zn();if(!zil.length)fail()};
@@ -289,26 +301,26 @@ archive(st,done){
     $('dn').textContent=d+1;
     $('sy').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=b.dataset.s,goal=d<4?D[d][1]:['Z','İ','L'];
       if(goal[cur.length]===s){cur.push(s);if(cur.length===goal.length){if(d<4){msg($('m5'),'Kapı açıldı!','g');d++;cur=[]}else{clearInterval(tim);zil=['Z','İ','L'];zn();msg($('m5'),'Zil adını geri aldı ve yüksek sesle söyledi: "ZİL!"','g');st.querySelectorAll('button').forEach(x=>x.disabled=true);return setTimeout(done,1300)}}draw()}
-      else{msg($('m5'),'Kapı titredi. Zil bir harf daha unuttu.','r');cur=[];hit();draw()}})};
+      else{cur=[];hata5=(hata5||0)+1;if(hata5%2===0){hit();msg($('m5'),'Kapı titredi. Zil bir harf daha unuttu.','r')}else msg($('m5'),'Kapı titredi. Dikkat, bir sonraki hatada Zil bir harf unutacak!','r');draw()}})};
   $('cl5').onclick=()=>{cur=[];draw()};
-  tim=setInterval(()=>{if(!document.body.contains($('tl')))return clearInterval(tim);tl--;$('tl').textContent=tl;if(tl%20===0&&tl>0)hit();if(tl<=0)fail()},1000);
+  tim=setInterval(()=>{if(!document.body.contains($('tl')))return clearInterval(tim);tl--;$('tl').textContent=tl;if(tl%50===0&&tl>0)hit();if(tl<=0)fail()},1000);
   zn();draw();
 },
 // 6. Sabır tırmanışı
 storm(st,done){
-  let h=0,phase=0,last=0,x=0,dir=1,raf,zones=[[15,30],[60,75]];
-  const goal=[8,6];
-  st.innerHTML=`<h3 id="h6">Hortumun içinden tırman</h3><p id="p6">Işık çubuğu gidip geliyor. Yalnızca <b>yeşil sessizlik</b> anında vur. Yeşilin dışında vurmak ya da peş peşe hızlı vurmak rüzgârı büyütür ve seni aşağı iter.</p><div class="hud"><span>Yükseklik <b id="hh">0</b>/<span id="gg">8</span></span></div><div class="climb"><i id="lh" style="bottom:0">${LAL}</i></div><div class="meter" id="mt"></div><div class="msg" id="m6"></div><div class="row"><button class="hot" id="tap" style="min-width:160px">Ritim vur</button></div>`;
+  let h=0,phase=0,last=0,x=0,dir=1,raf,zones=[[12,32],[58,78]];
+  const goal=[6,4];
+  st.innerHTML=`<h3 id="h6">Hortumun içinden tırman</h3><p id="p6">Işık çubuğu gidip geliyor. Yalnızca <b>yeşil sessizlik</b> anında vur. Yeşilin dışında vurmak ya da peş peşe hızlı vurmak rüzgârı büyütür ve seni aşağı iter.</p><div class="hud"><span>Yükseklik <b id="hh">0</b>/<span id="gg">6</span></span></div><div class="climb"><i id="lh" style="bottom:0">${LAL}</i></div><div class="meter" id="mt"></div><div class="msg" id="m6"></div><div class="row"><button class="hot" id="tap" style="min-width:160px">Ritim vur</button></div>`;
   const mz=()=>{$('mt').innerHTML=zones.map(([a,b])=>`<span class="z" style="left:${a}%;width:${b-a}%"></span>`).join('')+'<span class="k" id="kn"></span>'};mz();
   const ui=()=>{$('hh').textContent=h;$('gg').textContent=goal[phase];$('lh').style.bottom=(h/goal[phase]*140)+'px'};
-  const speed=()=>phase?1.25:0.9;
+  const speed=()=>phase?0.9:0.7;
   const loop=()=>{if(!document.body.contains($('kn')))return;x+=dir*speed();if(x>=100||x<=0)dir*=-1;$('kn').style.left=x+'%';raf=requestAnimationFrame(loop)};loop();
-  $('tap').onclick=()=>{const now=performance.now(),fast=now-last<700;last=now;const inz=zones.some(([a,b])=>x>=a&&x<=b);
+  $('tap').onclick=()=>{const now=performance.now(),fast=now-last<450;last=now;const inz=zones.some(([a,b])=>x>=a&&x<=b);
     if(fast){h=Math.max(0,h-2);msg($('m6'),'Çok hızlı! Ritim rüzgâra dönüştü.','r')}
     else if(inz){h++;msg($('m6'),phase?'Ejder bir an sustu, ninni araya girdi.':'Durgun bir koridor açıldı.','g')}
-    else{h=Math.max(0,h-1);msg($('m6'),'Rüzgâr seni itti.','r')}
+    else{msg($('m6'),'Rüzgâr seni sarstı. Yeşili bekle!','r')}
     ui();
-    if(h>=goal[phase]){if(phase===0){phase=1;h=0;zones=[[22,30],[48,55],[78,85]];mz();$('h6').textContent='Çığlık Ejderi';$('p6').innerHTML='Ejder\'in bağırışlarının arasındaki kısa sessizliklere yumuşak bir ritim yerleştir. Saldırmak onu büyütür. Sessizlikler daha kısa, çubuk daha hızlı.';ui();msg($('m6'),'Hortumun gözüne ulaştın. Ejder uyanıyor...','r')}
+    if(h>=goal[phase]){if(phase===0){phase=1;h=0;zones=[[20,32],[46,58],[76,88]];mz();$('h6').textContent='Çığlık Ejderi';$('p6').innerHTML='Ejder\'in bağırışlarının arasındaki kısa sessizliklere yumuşak bir ritim yerleştir. Saldırmak onu büyütür. Sessizlikler daha kısa, çubuk daha hızlı.';ui();msg($('m6'),'Hortumun gözüne ulaştın. Ejder uyanıyor...','r')}
       else{cancelAnimationFrame(raf);$('tap').disabled=true;msg($('m6'),'Ejder kendi çığlığının altında bir ninni duydu ve bulutlara dağıldı.','g');setTimeout(done,1400)}}};
   ui();
 },
@@ -334,12 +346,12 @@ jars(st,done){
   const bad=['"Sen hiçbir şey yapamazsın"','Hırsla çarpılan bir kapı','Alaycı bir gülüş','Tutulmayacak bir yemin','"Seni istemiyoruz"'];
   const fresh=()=>shuffle([...good.map(t=>[t,1]),...bad.map(t=>[t,0])]);
   let J=fresh(),i=0,hgt=40,tm,left;
-  st.innerHTML=`<h3>Çatlayan kavanozlar</h3><p>Her kavanoz birkaç saniye içinde açılacak. İyi sesleri <b>serbest bırak</b>, kırıcı sözleri <b>anıtta tut</b>. Adaların yüksekliği 75'i geçmeli.</p><div class="hud"><span>Adaların yüksekliği <b id="hg">40</b></span><span>Kavanoz <b id="jn">1</b>/12</span></div><div class="bar"><i id="hb" style="width:40%"></i></div><div class="jar" id="jr"></div><div class="bar"><i id="tb" style="width:100%;background:var(--coral)"></i></div><div class="msg" id="m8"></div><div class="row"><button class="hot" id="rel">Serbest bırak</button><button class="alt" id="keep">Anıtta tut</button></div>`;
+  st.innerHTML=`<h3>Çatlayan kavanozlar</h3><p>Her kavanoz birkaç saniye içinde açılacak. İyi sesleri <b>serbest bırak</b>, kırıcı sözleri <b>anıtta tut</b>. Adaların yüksekliği 65'i geçmeli.</p><div class="hud"><span>Adaların yüksekliği <b id="hg">40</b></span><span>Kavanoz <b id="jn">1</b>/12</span></div><div class="bar"><i id="hb" style="width:40%"></i></div><div class="jar" id="jr"></div><div class="bar"><i id="tb" style="width:100%;background:var(--coral)"></i></div><div class="msg" id="m8"></div><div class="row"><button class="hot" id="rel">Serbest bırak</button><button class="alt" id="keep">Anıtta tut</button></div>`;
   const ui=()=>{$('hg').textContent=hgt;$('hb').style.width=Math.max(0,Math.min(100,hgt))+'%';$('jn').textContent=Math.min(i+1,12)};
-  const next=()=>{clearInterval(tm);if(i>=J.length)return end();$('jr').textContent=J[i][0];left=50;$('tb').style.width='100%';ui();
-    tm=setInterval(()=>{if(!document.body.contains($('tb')))return clearInterval(tm);left--;$('tb').style.width=(left*2)+'%';if(left<=0){hgt-=6;msg($('m8'),'Kavanoz kendi kendine çatladı!','r');i++;next()}},100)};
-  const pick=v=>{if(i>=J.length)return;const ok=J[i][1]===v;hgt+=ok?5:-10;msg($('m8'),ok?(v?'Ses adalara uçtu.':'Anıta eklendi, herkes hatırlayacak.'):(v?'Kırıcı bir söz serbest kaldı, adalar ağırlaştı.':'İyi bir ses kilitli kaldı.'),ok?'g':'r');i++;next()};
-  const end=()=>{ui();if(hgt>=75){msg($('m8'),'Adalar yükselmeye başladı. Şimdi Seda\'nın karşısındasın...','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(done,1500)}
+  const next=()=>{clearInterval(tm);if(i>=J.length)return end();$('jr').textContent=J[i][0];left=80;$('tb').style.width='100%';ui();
+    tm=setInterval(()=>{if(!document.body.contains($('tb')))return clearInterval(tm);left--;$('tb').style.width=(left*1.25)+'%';if(left<=0){hgt-=6;msg($('m8'),'Kavanoz kendi kendine çatladı!','r');i++;next()}},100)};
+  const pick=v=>{if(i>=J.length)return;const ok=J[i][1]===v;hgt+=ok?5:-6;msg($('m8'),ok?(v?'Ses adalara uçtu.':'Anıta eklendi, herkes hatırlayacak.'):(v?'Kırıcı bir söz serbest kaldı, adalar ağırlaştı.':'İyi bir ses kilitli kaldı.'),ok?'g':'r');i++;next()};
+  const end=()=>{ui();if(hgt>=65){msg($('m8'),'Adalar yükselmeye başladı. Şimdi Seda\'nın karşısındasın...','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(done,1500)}
     else{msg($('m8'),`Adalar yeterince yükselmedi (${hgt}). Kavanozlar yeniden diziliyor.`,'r');setTimeout(()=>{J=fresh();i=0;hgt=40;next()},1800)}};
   $('rel').onclick=()=>pick(1);$('keep').onclick=()=>pick(0);
   next();
