@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yankı Takımadaları</title>
+<meta name="claude:search" content="Yankı Takımadaları, bulutların üstünde seslerin taşa ve köprüye dönüştüğü bir dünyada geçen 8 bölümlük oynanabilir bir hikâye oyunudur. Konuşamayan Lal, ritim gücüyle her bölümde farklı bir zorlu görevi çözer: ritim hafızası, gizlilik, zaman yankısı bulmacası, takas zinciri, hece kapıları, sabır tırmanışı, ters labirent ve ses ayıklama. Üç seçim oyunun üç farklı sonundan hangisinin geleceğini belirler. Gece mavisi bir gökyüzü, süzülen adalar ve camsı ışıklarla masalsı bir macera görünümündedir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12143a;--bg2:#1c2060;--ink:#eef0ff;--soft:#aeb4e8;--glass:#7fe3ff;--coral:#ff7a6b;--gold:#ffd36b;--moss:#5fd08a;--card:#1a1d52;--line:#343a8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#2b2f86,transparent),var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Philosopher,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;font-weight:800;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 16px;color:var(--bg);background:var(--glass)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button.hot{background:var(--coral);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font-size:28px;color:var(--glass)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:44px;padding:0;background:var(--card);color:var(--soft);border-color:var(--line)}
+.dots button.done{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+.dots button.cur{border-color:var(--gold);color:var(--ink)}
+.flags{font-size:13px;color:var(--soft)}
+</style>
+<div class="top">
+  <h1>Yankı Takımadaları</h1>
+  <div class="dots" id="dots" aria-label="Bölümler"></div>
+</div>
+
+<style>
+#title{max-width:1240px;margin:auto;padding:8px 16px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){#title{grid-template-columns:minmax(0,1fr)}}
+#title h2{font-size:clamp(40px,7vw,64px);color:var(--ink)}
+#title p{font-size:18px;color:var(--soft);max-width:52ch}
+#title svg{width:100%;height:auto}
+.float{animation:fl 6s ease-in-out infinite}.float2{animation:fl 7s ease-in-out -2s infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+</style>
+<section id="title">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Bulutların üstünde süzülen adalar ve kırık bir çan">
+    <g fill="#fff" opacity=".9"><circle cx="60" cy="50" r="1.6"/><circle cx="180" cy="30" r="1.2"/><circle cx="320" cy="70" r="1.8"/><circle cx="460" cy="40" r="1.3"/><circle cx="560" cy="110" r="1.5"/><circle cx="110" cy="140" r="1.1"/><circle cx="400" cy="150" r="1.2"/></g>
+    <circle cx="490" cy="90" r="38" fill="#fff6d8"/><circle cx="505" cy="80" r="34" fill="#12143a"/>
+    <g class="float"><path d="M170 210h260l-40 70-60 50-60-40z" fill="#3b2f63"/><path d="M160 200q140-30 280 0v14H160z" fill="#5fd08a"/><rect x="285" y="120" width="30" height="85" fill="#cfd6ff"/><path d="M270 120q30-50 60 0z" fill="#7fe3ff"/><path d="M285 150q15 30 30 0v20h-30z" fill="#ffd36b"/><path d="M300 150l6 12-10 8" stroke="#12143a" stroke-width="3" fill="none"/></g>
+    <g class="float2"><path d="M40 300h110l-20 40-40 20-30-25z" fill="#3b2f63"/><path d="M34 292q60-16 122 0v10H34z" fill="#5fd08a"/><circle cx="70" cy="282" r="14" fill="#2f9e63"/></g>
+    <g class="float2"><path d="M460 260h110l-18 36-38 22-34-28z" fill="#3b2f63"/><path d="M454 252q62-15 122 0v10H454z" fill="#5fd08a"/><rect x="505" y="215" width="10" height="38" fill="#cfd6ff"/></g>
+    <path d="M150 210q80-40 150-80" stroke="#7fe3ff" stroke-width="3" stroke-dasharray="4 10" fill="none" opacity=".7"/>
+    <g fill="#e7e9ff" opacity=".85"><ellipse cx="80" cy="420" rx="140" ry="40"/><ellipse cx="300" cy="430" rx="180" ry="45"/><ellipse cx="530" cy="420" rx="150" ry="40"/></g>
+  </svg>
+  <div>
+    <h2>Son sesi taşıyan çocuk</h2>
+    <p>Bulutların üstündeki sekiz ada, Büyük Uğultu sayesinde havada duruyor. Ama sesler birer birer kayboluyor. Konuşamayan Lal'in tek gücü ritim, cebindeki tek dostu ise kırık bir çandan doğan Tını.</p>
+    <p>8 bölüm, 8 yeni yasa, 3 farklı son. Seçimlerin sonu belirler.</p>
+    <button class="hot" id="startBtn">Yolculuğa başla</button>
+  </div>
+</section>
+
+<style>
+#play{max-width:1240px;margin:auto;padding:0 16px 40px;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+@media(max-width:900px){#play{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px}
+.story small{color:var(--gold);font-weight:800}
+.story h2{font-size:clamp(30px,4vw,42px);margin:4px 0 6px}
+.story .place{color:var(--soft);font-style:italic;margin:0 0 12px}
+.story p{margin:0 0 12px}
+.law{border-left:4px solid var(--glass);padding:8px 12px;background:rgba(127,227,255,.08);border-radius:0 10px 10px 0;margin-top:14px}
+.stage{background:#0d0f2e;border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.stage h3{font-size:24px;color:var(--glass)}
+.msg{min-height:26px;font-weight:800;text-align:center}
+.msg.g{color:var(--moss)}.msg.r{color:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hud{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--soft);font-weight:800}
+.hud b{color:var(--ink)}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:420px;margin:auto;width:100%}
+.pad{aspect-ratio:1;border-radius:18px;border:3px solid var(--line);background:#1a1d52;transition:transform .08s,background .08s}
+.pad.lit{background:var(--glass);transform:scale(.94)}
+.bridge{display:flex;gap:4px;justify-content:center;min-height:22px}
+.bridge i{width:28px;height:14px;border-radius:4px;background:rgba(127,227,255,.2)}
+.bridge i.on{background:var(--glass);box-shadow:0 0 10px var(--glass)}
+.grid{display:grid;gap:3px;margin:auto;width:100%;background:#080a22;padding:4px;border-radius:12px}
+.c{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:clamp(12px,3vw,20px);font-weight:800;position:relative}
+.c svg{width:86%;height:86%}
+.c.n{background:#2a2e66}.c.m{background:#1f5f45}.c.t{background:#3b2f63}.c.x{background:#06071a}.c.e{background:var(--gold);color:var(--bg)}
+.c.p{background:#5b4ea8}.c.d{background:#8a3b52}.c.d.open{background:#2a2e66;outline:2px dashed var(--moss)}.c.gap{background:#06071a;outline:1px dashed #445}.c.gap.rev{background:#cfe9ff}
+.c.noise::after{content:'';position:absolute;inset:-3px;border:2px solid var(--coral);border-radius:8px;animation:ring .5s}
+.c.lure{outline:3px solid var(--glass)}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.3);opacity:0}}
+.ghost{opacity:.5;position:absolute;inset:0;display:grid;place-items:center}
+.vend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.vend button{background:#1a1d52;color:var(--ink);border-color:var(--line);text-align:start;font-weight:700}
+.vend button b{color:var(--gold)}
+.inv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.inv span{background:var(--glass);color:var(--bg);border-radius:999px;padding:2px 12px;font-weight:800}
+.door{font-family:Philosopher,serif;font-size:22px;text-align:center;background:#1a1d52;border:2px solid var(--line);border-radius:14px;padding:12px}
+.door b{color:var(--gold);letter-spacing:.1em}
+.syl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.syl button{background:#2a2e66;color:var(--ink);min-width:60px}
+.meter{position:relative;height:48px;border-radius:24px;background:#2a2e66;overflow:hidden}
+.meter .z{position:absolute;top:0;bottom:0;background:rgba(95,208,138,.55)}
+.meter .k{position:absolute;top:4px;bottom:4px;width:8px;margin-left:-4px;border-radius:4px;background:var(--gold)}
+.climb{height:180px;width:60px;margin:auto;border-radius:30px;background:linear-gradient(#5b4ea8,#1a1d52);position:relative;border:2px solid var(--line)}
+.climb i{position:absolute;left:8px;right:8px;height:36px;transition:bottom .3s}
+.jar{font-family:Philosopher,serif;font-size:24px;text-align:center;padding:22px 12px;border:2px solid var(--glass);border-radius:18px;background:rgba(127,227,255,.07)}
+.bar{height:14px;border-radius:7px;background:#2a2e66;overflow:hidden}.bar i{display:block;height:100%;background:var(--glass);transition:width .2s}
+.choice{display:grid;gap:10px}
+.choice button{text-align:start;padding:14px 16px;background:#1a1d52;color:var(--ink);border-color:var(--glass)}
+.choice small{display:block;color:var(--soft);font-weight:400}
+.end h3{font-size:36px;color:var(--gold)}
+.quote{font-family:Philosopher,serif;font-size:22px;color:var(--glass);text-align:center;margin-top:14px}
+</style>
+<section id="play">
+  <article class="story" id="story" aria-live="polite"></article>
+  <div class="stage" id="stage"></div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAL='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" fill="#ffd9b8"/><path d="M5 22q7-12 14 0z" fill="#ff7a6b"/><path d="M7 7q5-7 10 0" stroke="#3b2f63" stroke-width="3" fill="none"/></svg>';
+const WOLF='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="8" ry="5" fill="#9aa3d9"/><path d="M4 4q4 2 5 9H3zM20 4q-4 2-5 9h6z" fill="#cfe9ff" opacity=".9"/><circle cx="12" cy="13" r="4" fill="#9aa3d9"/></svg>';
+const TREE='<svg viewBox="0 0 24 24"><rect x="11" y="13" width="2" height="9" fill="#8a7bd1"/><circle cx="12" cy="10" r="7" fill="#6b5fc0"/><circle cx="9" cy="9" r="1.5" fill="#cfe9ff"/><circle cx="15" cy="11" r="1.2" fill="#cfe9ff"/></svg>';
+
+const CH=[
+{t:'Kırık Çan Adası',pl:'Takımadaların en alçaktaki adası. Ortasında, her sabah adayı bir avuç yukarı kaldıran dev bir çan.',p:['O sabah çan çalmadı. Martılar kanat çırpıyor ama hiç ses çıkarmıyordu. Lal\'in annesi bir şey söyledi. Ağzından ses yerine ince, gri bir toz döküldü. Ada ilk kez aşağıya doğru bir adım attı.','Çan kulesinin merdivenleri yarıya kadar kaybolmuştu. Lal korkuyla duvara vurdu: tık, tık-tık, tık. Ayağının altında bir an için titreyen, yarı saydam bir basamak belirdi. Kulenin tepesinde, ikiye bölünmüş çanın içinden avuç içi kadar bir yaratık çıktı ve Lal\'in ritmini aynen tekrarladı. Lal ona Tını adını verdi. Tam o sırada ada kenarlarından kopmaya başladı.'],law:'Ritim basamak kurar. Desen sürdükçe basamak ayakta kalır, bozulursa dağılır.',g:'rhythm'},
+{t:'Fısıltı Ormanı',pl:'Ağaçları, insanların söylemeye cesaret edemediği sırlardan büyümüş bir ada.',p:['Korkan bir orman, sesi olan her şeye doğru yürür. Ormanın ortasında, en çok konuşan yolcuların ses camından heykelleri durur. Ormanı avlayanlar ise Kulak Kurtları\'dır: gözleri yoktur, yalnızca devasa, saydam kulakları vardır.','Ormanın kalbinde bir ağacın gövdesine hapsolmuş mavi bir ışık çarpar: hiç söylenmemiş bir fısıltı. Birinin yıllar önce "özür dilerim" demek isteyip diyemediği an.'],law:'Ağaçlar duydukları son sesi tekrarlar. Yosun sessizdir, toprak ses çıkarır. Doğru yere bırakılmış bir yankı kurtları yanıltır.',g:'stealth',choice:{k:'fisilti',q:'Hapsolmuş fısıltı çarpmaya devam ediyor. Onu serbest bırakmak yüksek bir ritim ister ve bütün kurtları uyandırır.',a:['Serbest bırak','Fısıltı yanına katılır. Ormandan çıkışın çok daha zor olur.'],b:['Bırak gitsin','Sessiz ve güvenli bir çıkış. Fısıltı Susku\'ya karışır.']}},
+{t:'Ters Şelale',pl:'Suyun yukarı aktığı bir ada. Şelale, Bulut Denizi\'nden göğe doğru dökülür.',p:['Burada yapılan her hareket bir süre sonra yeniden yaşanır. Lal suya ilk adımını attığında, bir süre sonra yanında kendisinin solgun, mavi bir kopyası belirir ve aynı adımı atar.','Havuzun dibinde bir kadın sesi adalara ninni söyler. Şarkı yarıda kesilir ve ilk kez Dinleyen\'in sesi duyulur: "Hepsini topluyorum, çünkü kimse onlara iyi bakmıyor." Ses yorgundur, kötü değil.'],law:'Yankılar geri döner. Yaptığın her hareketi 10 tur sonra "yankı Lal" tekrarlar. Yankı levhaya basarsa kapı açılır. Yankıyla aynı kareye düşersen ikiniz de dağılırsınız.',g:'echo'},
+{t:'Uğultu Çarşısı',pl:'Sokakları üst üste yığılmış pazarlıklardan, çatıları eski şarkılardan yapılmış en kalabalık ada.',p:['Burada para yoktur, sesler vardır. Bir kahkahayla ekmek, bir şarkıyla bir haftalık su alınır. Susku yaklaştıkça fiyatlar uçmuştur. İnsanlar adlarını satar, çocuklarının ilk kelimelerini rehin bırakır.','Bir sonraki adaya giden tek yol, Çarşı Lordu Kaşmer\'in merdiveninden geçer. Tam o sırada biri Lal\'in cebinden Tını\'yı kapıp çatılara fırlar: kendi sözlerinden yapılmış rozetinde Zil yazan bir çocuk.'],law:'Sesler takas edilebilir. Bir sesi veren onu bir daha çıkaramaz. Ritim ise satılamaz, çünkü kimse onu tutamaz.',g:'market'},
+{t:'Adsızlar Arşivi',pl:'Rafları göğe kadar uzanan bir kütüphane-ada. Her kavanozda unutulmuş bir adın sesi saklı.',p:['Arşive girenler her adımda adlarından bir harf kaybeder. Zil kapıdan girer girmez "Z" harfini unutur. Lal ise hiçbir şey kaybetmez, çünkü adı hiç sesli söylenmemiştir.','En derin katta Lal kendi adını taşıyan bir kavanoz bulur. Kavanoz boştur. Etiketinde tanıdık bir el yazısı vardır: "Onun sesini almayacağım. Hiç olmadı ki. – S." Lal, büyükannesi Seda\'nın yazısını tanır. Dinleyen\'in kim olduğunu o an anlar.'],law:'Adlar anahtardır. Lal ad söyleyemez ama bir adın hecelerini ritimle vurabilir.',g:'archive'},
+{t:'Fırtına Gırtlağı',pl:'Bir ada değil, adaların arasında dönen dev bir hortum. Atılmış bütün çığlıklar burada toplanır.',p:['Seda öfkeli sesleri toplamadı. Bu yüzden öfke yıllarca burada kendi kendine büyüdü ve bir şekil aldı: kanatları kırık bağırışlardan, pulları kapı çarpmalarından yapılmış Çığlık Ejderi.','Tırmanışın yarısında Zil, Lal uyurken Tını\'yı alıp kaybolur. Kaşmer ona söz vermiştir: Tını\'yı teslim ederse annesinin sesini geri alacaktır. Lal uyandığında cebi boş, rüzgâr ise eskisinden güçlüdür.'],law:'Gürültü rüzgârdır. Hızlı vurulan ritim fırtınayı büyütür. Yalnızca sessizlik anlarına yerleştirilen sakin ritim yukarı taşır.',g:'storm',choice:{k:'zil',q:'Ejder bulutlara dağılırken Zil geri dönmüş, elinde Tını ile önünde duruyor. Kaşmer\'in sözünün yalan olduğunu anlamış. Hiçbir şey söylemiyor.',a:['Affet','Tını\'yı al ve Zil\'in elini tut. Zil finalde yanında olacak.'],b:['Affetme','Tını\'yı al ve arkanı dön. Son bölümlere yalnız devam edeceksin.']}},
+{t:'Beyaz Eşik',pl:'Dinleyen\'in kalesinin dış avlusu. Her yüzey ayna gibi parlar. Kar yağar ama yere düşmez.',p:['Burada dünya tersine çevrilmiştir. Ses sessizlik yaratır, sessizlik ise ses. Lal\'in yansımalarından biri hiç hareket etmez. Lal\'e bakar ve Lal\'in hiç sahip olmadığı sesle konuşur. Konuşan Susku\'nun kendisidir.','"Sana gerçek bir ses verebilirim," der. "Annene adını söyleyebilirsin. Tek istediğim o küçük çan parçası." O an Tını, Seda\'nın adalara söylediği son ninninin ritmini durmadan tekrarlamaya başlar.'],law:'Her şey tersine işler. Sola basarsan sağa, yukarı basarsan aşağı gidersin. Durunca yanındaki boşluklarda yol belirir.',g:'mirror',choice:{k:'tini',q:'Susku sesini sana uzatıyor. Karşılığında Tını\'yı istiyor. Bu oyunun en ağır seçimi ve acele etmene gerek yok.',a:['Tını\'yı ver','İlk kez konuşursun. Ama Tını söner ve ritim gücün kaybolur.'],b:['Tını\'yı verme','Sessiz kalırsın. Susku\'nun yüzü aynalarla birlikte çatlar.']}},
+{t:'Uğultu\'nun Kalbi',pl:'Kalenin içi. Ortasında, binlerce kavanozdan örülmüş bir tahtın üstünde Seda oturur.',p:['Seda artık bir insandan çok bir arşive benzer. Bedeni, topladığı seslerin ışığıyla yarı saydamdır. Lal\'i tanımaz, çünkü Lal\'in hiç sesi olmadı ve Seda dünyayı artık yalnızca seslerle tanır.','Tahtın çevresindeki kavanozlar çatlamaya başlar. Dışarıda adalar birer birer alçalmaktadır. Hangi seslerin serbest kalacağına Lal karar vermelidir. Kahkahalar, ninniler ve adlar adaları yükseltir. Kırıcı sözler ise ağırlaştırır.'],law:'Her şey birlikte çalınır. İyi sesleri serbest bırak, kırıcı sözleri anıtta tut. Adalar yükselmeli.',g:'jars'}
+];
+
+let S={ch:0,done:[],c:{}},KEYH=null;
+addEventListener('keydown',e=>KEYH&&KEYH(e));
+function save(){try{localStorage.setItem('yanki-v1',JSON.stringify(S))}catch(e){}}
+
+function dots(){
+  $('dots').innerHTML=CH.map((c,i)=>`<button class="${S.done.includes(i)?'done':''} ${i===S.ch&&$('play').style.display==='grid'?'cur':''}" data-i="${i}" ${i<=Math.max(S.ch,...S.done.map(d=>d+1),0)?'':'disabled'} aria-label="${i+1}. bölüm: ${c.t}">${i+1}</button>`).join('');
+  $('dots').querySelectorAll('button').forEach(b=>b.onclick=()=>openCh(+b.dataset.i));
+}
+function openCh(i){
+  S.ch=i;save();$('title').style.display='none';$('play').style.display='grid';dots();
+  const c=CH[i];
+  $('story').innerHTML=`<small>${i+1}. Bölüm</small><h2>${c.t}</h2><p class="place">${c.pl}</p>${c.p.map(x=>`<p>${x}</p>`).join('')}<div class="law"><b>Dünyanın yeni yasası:</b> ${c.law}</div>`;
+  const st=$('stage');st.innerHTML='';KEYH=null;
+  G[c.g](st,()=>afterGame(i));
+  scrollTo({top:0,behavior:'smooth'});
+}
+function afterGame(i){
+  const c=CH[i],st=$('stage');
+  if(c.choice){
+    const ch=c.choice;
+    st.innerHTML=`<h3>Seçim</h3><p>${ch.q}</p><div class="choice"><button id="ca">${ch.a[0]}<small>${ch.a[1]}</small></button><button id="cb">${ch.b[0]}<small>${ch.b[1]}</small></button></div>`;
+    $('ca').onclick=()=>{S.c[ch.k]=true;complete(i)};$('cb').onclick=()=>{S.c[ch.k]=false;complete(i)};
+  }else complete(i);
+}
+const CLOSE=['Lal arkasına baktığında, doğduğu ada bulutların arasında küçülerek kayboluyordu.','Ormanın kenarında Tını, Lal\'in hiç vurmadığı bir ritmi tekrarladı: çok eski, çok yumuşak bir ninni.','Odadan çıkarken son yankı geride kaldı. Dudakları kıpırdadı ve bir an için Lal\'in hiç duymadığı bir ses çıktı: kendi sesi.','Zil, kendi en değerli sesini Kaşmer\'e uzattı. "Bu kadar. Gidin." Neden yaptığını söylemedi.','Ama Baş Dizinci bir bedel istedi: Lal artık kayıtlıydı. Parmak uçlarında ilk kez soğuk bir hissizlik duydu.','Fırtına dindiğinde, bulutların üstünde ses camından yapılmış, bembeyaz ve sessiz bir kale göründü.','Kalenin kapısı açıldı. İçeriden yalnızca, çok uzun zamandır konuşmamış birinin yorgun nefesi geliyordu.'];
+function complete(i){
+  if(!S.done.includes(i))S.done.push(i);save();dots();
+  if(i===7)return ending();
+  const st=$('stage');
+  st.innerHTML=`<h3>Bölüm tamamlandı</h3><p style="font-size:18px">${CLOSE[i]}</p><div class="row"><button class="hot" id="nx">${i+2}. bölüme geç</button></div>`;
+  $('nx').onclick=()=>openCh(i+1);$('nx').focus();
+}
+function ending(){
+  const c=S.c;let t,b;
+  if(c.tini===true){t='Düşüş';b=['Lal, Susku\'nun verdiği sesle "Uyan!" diye bağırdı. Ama bu Susku\'nun sesiydi ve dokunduğu her şeyi susturdu. Büyük Uğultu bitti, adaların hepsi aynı anda düşmeye başladı.','Lal ve Seda bulutların içinden geçip karanlığa düştü. Sonra karanlık bitti. Bulutların altında kimsenin bilmediği yeşil, geniş, gerçek bir toprak vardı. Oradan takımadalarda hiç duyulmamış bir ses geliyordu: kuş cıvıltısı.']}
+  else if(c.fisilti||c.zil){t='Yeni Uğultu';b=['Lal, Tını\'yı Seda\'nın avucuna bıraktı ve Tını ninniyi baştan sona çaldı.'+(c.fisilti?' Ormandan kurtarılan mavi fısıltı da Seda\'ya süzüldü. O, Seda\'nın yıllar önce kızına söyleyemediği özürdü.':'')+(c.zil?' Zil öne çıktı ve ömrü boyunca ilk kez biri Lal\'in adını yüksek sesle söyledi. Arşivdeki boş kavanoz doldu.':''),'Seda\'nın gözlerinde bir ışık yandı ve torununu tanıdı. Seda şarkıyı söyledi, Lal ritmini vurdu. Sesler adalara geri döndü. Kırıcı sözler ise kalede, ses camından bir anıt olarak kaldı. Adalar yeniden yükseldi ve bu kez Uğultu\'nun içinde bir ritim de vardı.']}
+  else{t='Sessiz Bekçi';b=['Tını\'nın ninnisi Seda\'ya ulaştı ama tek başına onu uyandırmaya yetmedi. Seda\'nın bedeni yavaşça ışığa dönüşüp dağıldı. Adaları kurtarmak için birinin onun yerine geçmesi gerekiyordu.','Lal tahta oturdu. Ama Seda\'dan farklı olarak sesleri saklamadı. Dinledi, ayırdı ve iyilerini adalara geri gönderdi. Adalar yaşadı. Her sabah aşağıdaki adalardan birinin çanı Lal\'in ritmiyle çalıyor.']}
+  const ends=['Yeni Uğultu','Sessiz Bekçi','Düşüş'];
+  $('stage').innerHTML=`<div class="end"><small style="color:var(--soft);font-weight:800">SON ${ends.indexOf(t)+1} / 3</small><h3>${t}</h3>${b.map(x=>`<p style="font-size:18px">${x}</p>`).join('')}<p class="quote">"Hiçbir ses yok olmaz. Yalnızca birinin onu dinlemesini bekler."</p><p style="color:var(--soft)">Seçimlerin: Fısıltı ${c.fisilti?'serbest':'bırakıldı'} · Zil ${c.zil?'affedildi':'affedilmedi'} · Tını ${c.tini?'verildi':'korundu'}. Başka bir son görmek için 2., 6. ve 7. bölümleri yeniden oynayabilirsin.</p><div class="row"><button class="alt" id="again">Baştan başla</button></div></div>`;
+  $('again').onclick=()=>{S.ch=0;S.done=[];S.c={};save();openCh(0)};
+}
+
+const msg=(el,t,k)=>{el.className='msg '+(k||'');el.textContent=t};
+
+const G={
+// 1. Ritim hafızası
+rhythm(st,done){
+  const L=[3,4,5,6,7];let r=0,seq=[],inp=[],lock=true,lives=3;
+  st.innerHTML=`<h3>Kopan adadan kaç</h3><p>Pedlerin yandığı deseni izle, sonra aynı sırayla bas. Her doğru desen köprüye bir basamak ekler. 3 hata yaparsan baştan başlarsın.</p><div class="hud"><span>Basamak <b id="r1">0</b>/5</span><span>Can <b id="l1">3</b></span></div><div class="bridge" id="br"></div><div class="pads" id="pd">${[0,1,2,3].map(i=>`<button class="pad" data-i="${i}" aria-label="Ped ${i+1}"></button>`).join('')}</div><div class="msg" id="m1"></div><div class="row"><button class="hot" id="go1">Deseni göster</button></div>`;
+  const pads=[...st.querySelectorAll('.pad')];
+  const br=()=>{$('br').innerHTML=L.map((_,i)=>`<i class="${i<r?'on':''}"></i>`).join('');$('r1').textContent=r;$('l1').textContent=lives};br();
+  const flash=async i=>{pads[i].classList.add('lit');await sleep(Math.max(220,420-r*40));pads[i].classList.remove('lit');await sleep(120)};
+  const play=async()=>{lock=true;$('go1').disabled=true;msg($('m1'),'İzle...');seq=Array.from({length:L[r]},()=>Math.floor(Math.random()*4));inp=[];await sleep(400);for(const i of seq)await flash(i);lock=false;msg($('m1'),'Şimdi sen vur!')};
+  pads.forEach(p=>p.onclick=async()=>{if(lock)return;const i=+p.dataset.i;flash(i);inp.push(i);const k=inp.length-1;
+    if(seq[k]!==i){lock=true;lives--;br();if(lives<=0){r=0;lives=3;br();msg($('m1'),'Köprü tamamen dağıldı. Baştan!','r')}else msg($('m1'),'Ritim bozuldu, basamak dağıldı. Desen yeniden geliyor.','r');$('go1').disabled=false;return}
+    if(inp.length===seq.length){lock=true;r++;br();if(r>=L.length){msg($('m1'),'Tını seninle birlikte vurdu, iki katlı köprü kuruldu!','g');await sleep(900);done()}else{msg($('m1'),'Basamak sağlam!','g');$('go1').disabled=false}}});
+  $('go1').onclick=play;
+},
+// 2. Gizlilik
+stealth(st,done){
+  const M=['T.mm..T.E','..mT.mmm.','mmm..mT..','mT..Tm..T','m..mmm.T.','L.TmT....'];
+  const W=9,H=6,trees=[],init=()=>({lal:[0,5],wolves:[[7,3],[3,2]],lure:null,lureT:0,echo:2,aim:false});
+  M.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='T')trees.push(x+','+y)}));
+  let s=init(),hard=false;
+  const tile=(x,y)=>M[y][x];
+  st.innerHTML=`<h3>Kulak Kurtları'ndan geç</h3><p>Altın çıkışa ulaş. Yeşil yosun sessizdir. Diğer karelere basarsan kurtlar sesine doğru bir adım atar. <b>Yankı at</b>'a bas ve bir ağaç seç: kurtlar 3 tur boyunca o ağaca yürür.</p><div class="hud"><span>Yankı <b id="ec">2</b></span></div><div class="grid" id="g2" style="grid-template-columns:repeat(${W},minmax(0,1fr));max-width:520px"></div><div class="msg" id="m2"></div><div class="row"><button data-d="0,-1" aria-label="Yukarı">↑</button><button data-d="-1,0" aria-label="Sola">←</button><button data-d="1,0" aria-label="Sağa">→</button><button data-d="0,1" aria-label="Aşağı">↓</button><button class="alt" id="aim">Yankı at</button></div>`;
+  const draw=(noise)=>{let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=tile(x,y),k=x+','+y;let cl=ch==='T'?'t':ch==='m'?'m':ch==='E'?'e':'n';if(s.lure===k)cl+=' lure';if(noise&&s.lal[0]===x&&s.lal[1]===y)cl+=' noise';
+    const w=s.wolves.some(v=>v[0]===x&&v[1]===y);h+=`<div class="c ${cl}" data-k="${k}">${s.lal[0]===x&&s.lal[1]===y?LAL:w?WOLF:ch==='T'?TREE:ch==='E'?'Ç':''}</div>`}
+    $('g2').innerHTML=h;$('ec').textContent=s.echo;
+    $('g2').querySelectorAll('.c.t').forEach(c=>c.onclick=()=>{if(!s.aim||s.echo<=0)return;s.lure=c.dataset.k;s.lureT=3;s.echo--;s.aim=false;msg($('m2'),'Tını\'nın yankısı ağaçta. Kurtlar oraya kulak kesildi.','g');draw()})};
+  const step=(w,tx,ty)=>{const dx=Math.sign(tx-w[0]),dy=Math.sign(ty-w[1]);const opts=Math.abs(tx-w[0])>=Math.abs(ty-w[1])?[[dx,0],[0,dy]]:[[0,dy],[dx,0]];
+    for(const [a,b] of opts){if(!a&&!b)continue;const nx=w[0]+a,ny=w[1]+b;if(nx>=0&&ny>=0&&nx<W&&ny<H&&tile(nx,ny)!=='T'&&!(tile(nx,ny)==='E'))return[nx,ny]}return w};
+  const caught=()=>s.wolves.some(w=>w[0]===s.lal[0]&&w[1]===s.lal[1]);
+  const lose=()=>{msg($('m2'),'Bir Kulak Kurdu seni duydu! Baştan dene.','r');s=init();setTimeout(()=>draw(),700)};
+  const move=(dx,dy)=>{const nx=s.lal[0]+dx,ny=s.lal[1]+dy;if(nx<0||ny<0||nx>=W||ny>=H||tile(nx,ny)==='T')return;
+    s.lal=[nx,ny];if(caught())return lose();
+    if(tile(nx,ny)==='E'){draw();msg($('m2'),'Ormandan çıktın!','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(done,900);return}
+    const noisy=tile(nx,ny)!=='m'||hard;
+    if(noisy){let tgt=s.lal;if(s.lure&&s.lureT>0){const [lx,ly]=s.lure.split(',').map(Number);tgt=[lx,ly];s.lureT--;if(!s.lureT)s.lure=null}
+      s.wolves=s.wolves.map(w=>step(w,tgt[0],tgt[1]));msg($('m2'),tgt===s.lal?'Ses çıkardın, kurtlar yaklaşıyor!':'Kurtlar yankıya yürüyor.',tgt===s.lal?'r':'')}else msg($('m2'),'Yosun üstünde sessizce ilerledin.');
+    if(caught())return lose();draw(noisy)};
+  st.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.d.split(',').map(Number);move(a,c)});
+  $('aim').onclick=()=>{if(s.echo<=0)return msg($('m2'),'Yankın kalmadı.','r');s.aim=true;msg($('m2'),'Yankının gideceği ağacı seç.')};
+  const kd=e=>{if(!$('g2'))return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();move(...m)}};KEYH=kd;
+  draw();
+},
+// 3. Zaman yankısı
+echo(st,done){
+  const M=['#########','#P#######','#.#######','#S....DG#','#########'],D=10,W=9,H=5;
+  let pos,hist,t;const reset=()=>{pos=[1,3];hist=[[1,3]];t=0};reset();
+  st.innerHTML=`<h3>Kendinle iş birliği</h3><p>Mor levha kırmızı kapıyı açar, ama yalnızca biri üstünde dururken. Yaptığın her hamleyi <b>${D} tur sonra</b> yankın tekrarlar. <b>Bekle</b> de bir hamledir. Yankınla aynı kareye düşersen ikiniz de dağılırsınız.</p><div class="hud"><span>Tur <b id="t3">0</b></span><span id="e3"></span></div><div class="grid" id="g3" style="grid-template-columns:repeat(${W},minmax(0,1fr));max-width:520px"></div><div class="msg" id="m3"></div><div class="row"><button data-d="0,-1" aria-label="Yukarı">↑</button><button data-d="-1,0" aria-label="Sola">←</button><button data-d="1,0" aria-label="Sağa">→</button><button data-d="0,1" aria-label="Aşağı">↓</button><button class="alt" data-d="0,0">Bekle</button><button class="alt" id="rs3">Baştan</button></div>`;
+  const echoPos=()=>t>=D?hist[t-D]:null;
+  const open=()=>{const e=echoPos();return (pos[0]===1&&pos[1]===1)||(e&&e[0]===1&&e[1]===1)};
+  const draw=()=>{const e=echoPos();let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=M[y][x];let cl=ch==='#'?'x':ch==='P'?'p':ch==='D'?'d'+(open()?' open':''):ch==='G'?'e':'n';
+    const me=pos[0]===x&&pos[1]===y,ec=e&&e[0]===x&&e[1]===y;h+=`<div class="c ${cl}">${me?LAL:''}${ec&&!me?`<span class="ghost">${LAL}</span>`:''}${ch==='G'&&!me?'Ç':''}</div>`}
+    $('g3').innerHTML=h;$('t3').textContent=t;$('e3').innerHTML=t>=D?'Yankı <b>görünür</b>':`Yankı <b>${D-t}</b> tur sonra belirecek`};
+  const mv=(dx,dy)=>{const nx=pos[0]+dx,ny=pos[1]+dy;if(M[ny][nx]==='#')return;
+    if(M[ny][nx]==='D'&&!(dx===0&&dy===0)){const e=t+1>=D?hist[t+1-D]:null;if(!(e&&e[0]===1&&e[1]===1))return msg($('m3'),'Kapı kapalı. Levhada kimse yok.','r')}
+    pos=[nx,ny];t++;hist.push(pos.slice());const e=echoPos();
+    if(e&&e[0]===pos[0]&&e[1]===pos[1]){msg($('m3'),'Yankınla çarpıştın, ikiniz de suya karıştınız. Baştan!','r');reset();return draw()}
+    if(M[ny][nx]==='G'){draw();msg($('m3'),'Yankın levhayı tuttu, sen geçtin!','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);return setTimeout(done,900)}
+    msg($('m3'),'');draw()};
+  st.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.d.split(',').map(Number);mv(a,c)});
+  $('rs3').onclick=()=>{reset();msg($('m3'),'');draw()};
+  const kd=e=>{if(!$('g3'))return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],' ':[0,0]}[e.key];if(m){e.preventDefault();mv(...m)}};KEYH=kd;
+  draw();
+},
+// 4. Çatı kovalamacası + takas
+market(st,done){
+  const R=[6,8];let r=0,seq=[],inp=[],lock=true,miss=0;
+  st.innerHTML=`<h3>Zil'i çatılarda kovala</h3><p>Zil'in bastığı çatı karelerini izle ve aynı sırayla takip et. İki tur.</p><div class="hud"><span>Tur <b id="r4">1</b>/2</span><span>Hata <b id="h4">0</b>/3</span></div><div class="grid" id="g4" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:360px"></div><div class="msg" id="m4"></div><div class="row"><button class="hot" id="go4">Zil'i izle</button></div>`;
+  $('g4').innerHTML=Array.from({length:25},(_,i)=>`<button class="c n" data-i="${i}" aria-label="Çatı ${i+1}" style="border:0;padding:0;min-height:0"></button>`).join('');
+  const cells=[...$('g4').children];
+  const path=n=>{let p=[Math.floor(Math.random()*25)];while(p.length<n){const c=p.at(-1),x=c%5,y=Math.floor(c/5);const nb=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]].map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>=0&&b>=0&&a<5&&b<5).map(([a,b])=>b*5+a).filter(v=>!p.includes(v));if(!nb.length){p=[Math.floor(Math.random()*25)];continue}p.push(nb[Math.floor(Math.random()*nb.length)])}return p};
+  const flash=async(i,cl='e',ms=380)=>{cells[i].className='c '+cl;await sleep(ms);cells[i].className='c n'};
+  $('go4').onclick=async()=>{lock=true;$('go4').disabled=true;seq=path(R[r]);inp=[];msg($('m4'),'Zil kaçıyor...');await sleep(300);for(const i of seq){await flash(i);await sleep(80)}lock=false;msg($('m4'),'Aynı çatılardan geç!')};
+  cells.forEach(c=>c.onclick=async()=>{if(lock)return;const i=+c.dataset.i;inp.push(i);const k=inp.length-1;
+    if(seq[k]!==i){lock=true;miss++;$('h4').textContent=miss;flash(i,'d',300);if(miss>=3){miss=0;r=0;$('h4').textContent=0;$('r4').textContent=1;msg($('m4'),'Zil gözden kayboldu. Baştan!','r')}else msg($('m4'),'Yanlış çatı, kiremit kaydı! Zil yeniden koşuyor.','r');$('go4').disabled=false;return}
+    flash(i,'m',200);
+    if(inp.length===seq.length){lock=true;r++;if(r>=R.length){msg($('m4'),'Zil\'i yakaladın! Tını geri cebinde.','g');await sleep(1000);trade()}else{$('r4').textContent=r+1;msg($('m4'),'İz sürüyorsun!','g');$('go4').disabled=false}}});
+  function trade(){
+    const V=[['Balıkçı','Ritim','Dalga sesi'],['Kuşçu','Dalga sesi','Kuş ötüşü'],['Ninni satıcısı','Kuş ötüşü','Ninni'],['Fal kadını','Ninni','Kahkaha'],['Saatçi','Kuş ötüşü','Saat tıkırtısı'],['Rüzgârcı','Kahkaha','Islık']];
+    let inv=['Ritim'],lost=0;
+    st.innerHTML=`<h3>Merdiven için takas zinciri</h3><p>Kaşmer'in kapıcısı geçiş için <b>bir Kahkaha</b> ve <b>bir Saat tıkırtısı</b> istiyor. Elinde yalnızca satılamayan ritmin var. Her takas birinin bir sesini kaybetmesi demek. Bunu az takasla başar.</p><div class="inv" id="inv"></div><div class="vend" id="vd"></div><div class="hud"><span>Sesini kaybeden kişi <b id="lo">0</b></span></div><div class="row"><button class="hot" id="gate">Kapıcıya git</button><button class="alt" id="rs4">Takasları sıfırla</button></div><div class="msg" id="m4b"></div>`;
+    const dr=()=>{$('inv').innerHTML=inv.map(x=>`<span>${x}</span>`).join('');$('lo').textContent=lost;
+      $('vd').innerHTML=V.map(([n,w,g],i)=>`<button data-i="${i}" ${inv.includes(w)?'':'disabled'}>${n}<br><small>${w} ver, <b>${g}</b> al</small></button>`).join('');
+      $('vd').querySelectorAll('button').forEach(b=>b.onclick=()=>{const [,w,g]=V[+b.dataset.i];if(w!=='Ritim')inv.splice(inv.indexOf(w),1);inv.push(g);lost++;dr()})};
+    dr();
+    $('rs4').onclick=()=>{inv=['Ritim'];lost=0;dr();msg($('m4b'),'')};
+    $('gate').onclick=async()=>{if(inv.includes('Kahkaha')&&inv.includes('Saat tıkırtısı')){msg($('m4b'),`Kapı açıldı. ${lost} kişi bir sesini kaybetti.`,'g');await sleep(1200);
+      st.innerHTML=`<h3>Kaşmer'in merdiveni</h3><p style="font-size:18px">Kaşmer gülümsedi: "Kapıcımı geçtin. Ama merdivenin kendisi benim. Geçiş bedeli o çan parçası." Lal Tını'yı avucunda sıktı. Tam o an Zil öne çıktı ve küçük, parlak bir şişe uzattı: annesinin ona ilk kez adıyla seslendiği an.</p><div class="row"><button class="hot" id="ok4">Merdivene çık</button></div>`;$('ok4').onclick=done}
+      else msg($('m4b'),'Kapıcı başını sallıyor: hem Kahkaha hem Saat tıkırtısı gerek.','r')};
+  }
+},
+// 5. Hece kapıları
+archive(st,done){
+  const D=[['Adalara ninni söyleyen kadın',['SE','DA']],['Çarşının lordu',['KAŞ','MER']],['Cebindeki çan',['TI','NI']],['Arşivin bekçisi',['Dİ','ZİN','Cİ']]];
+  const pool=shuffle(['SE','DA','KAŞ','MER','TI','NI','Dİ','ZİN','Cİ','LAL','SU','KU','YAN','KI']);
+  let d=0,cur=[],zil=['Z','İ','L'],tl=80,tim;
+  st.innerHTML=`<h3>Hece kapıları</h3><p>Her kapı bir adla açılır. İpucuna uyan adı hecelerinden kur. Her hata ve her 20 saniye Zil'in adından bir harf siler. Adı tamamen silinirse Dizinciler onu alır.</p><div class="hud"><span>Zil'in adı: <b id="zn">ZİL</b></span><span>Süre <b id="tl">80</b></span><span>Kapı <b id="dn">1</b>/5</span></div><div class="door" id="dr"></div><div class="syl" id="sy"></div><div class="msg" id="m5"></div><div class="row"><button class="alt" id="cl5">Temizle</button></div>`;
+  const zn=()=>$('zn').textContent=zil.join('')||'—';
+  const fail=()=>{clearInterval(tim);msg($('m5'),'Zil\'in adı silindi, Dizinciler onu kavanoza kapattı! Baştan dene.','r');setTimeout(()=>G.archive(st,done),1400)};
+  const hit=()=>{zil.pop();zn();if(!zil.length)fail()};
+  const draw=()=>{if(d<4){$('dr').innerHTML=`${D[d][0]}<br><b>${cur.join('·')||'…'}</b>`;$('sy').innerHTML=pool.map(x=>`<button data-s="${x}">${x}</button>`).join('')}
+    else{$('dr').innerHTML=`Son kapı: Zil'e adını geri ver<br><b>${cur.join('')||'…'}</b>`;$('sy').innerHTML=shuffle(['Z','İ','L','S','A','N']).map(x=>`<button data-s="${x}">${x}</button>`).join('')}
+    $('dn').textContent=d+1;
+    $('sy').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=b.dataset.s,goal=d<4?D[d][1]:['Z','İ','L'];
+      if(goal[cur.length]===s){cur.push(s);if(cur.length===goal.length){if(d<4){msg($('m5'),'Kapı açıldı!','g');d++;cur=[]}else{clearInterval(tim);zil=['Z','İ','L'];zn();msg($('m5'),'Zil adını geri aldı ve yüksek sesle söyledi: "ZİL!"','g');st.querySelectorAll('button').forEach(x=>x.disabled=true);return setTimeout(done,1300)}}draw()}
+      else{msg($('m5'),'Kapı titredi. Zil bir harf daha unuttu.','r');cur=[];hit();draw()}})};
+  $('cl5').onclick=()=>{cur=[];draw()};
+  tim=setInterval(()=>{if(!document.body.contains($('tl')))return clearInterval(tim);tl--;$('tl').textContent=tl;if(tl%20===0&&tl>0)hit();if(tl<=0)fail()},1000);
+  zn();draw();
+},
+// 6. Sabır tırmanışı
+storm(st,done){
+  let h=0,phase=0,last=0,x=0,dir=1,raf,zones=[[15,30],[60,75]];
+  const goal=[8,6];
+  st.innerHTML=`<h3 id="h6">Hortumun içinden tırman</h3><p id="p6">Işık çubuğu gidip geliyor. Yalnızca <b>yeşil sessizlik</b> anında vur. Yeşilin dışında vurmak ya da peş peşe hızlı vurmak rüzgârı büyütür ve seni aşağı iter.</p><div class="hud"><span>Yükseklik <b id="hh">0</b>/<span id="gg">8</span></span></div><div class="climb"><i id="lh" style="bottom:0">${LAL}</i></div><div class="meter" id="mt"></div><div class="msg" id="m6"></div><div class="row"><button class="hot" id="tap" style="min-width:160px">Ritim vur</button></div>`;
+  const mz=()=>{$('mt').innerHTML=zones.map(([a,b])=>`<span class="z" style="left:${a}%;width:${b-a}%"></span>`).join('')+'<span class="k" id="kn"></span>'};mz();
+  const ui=()=>{$('hh').textContent=h;$('gg').textContent=goal[phase];$('lh').style.bottom=(h/goal[phase]*140)+'px'};
+  const speed=()=>phase?1.25:0.9;
+  const loop=()=>{if(!document.body.contains($('kn')))return;x+=dir*speed();if(x>=100||x<=0)dir*=-1;$('kn').style.left=x+'%';raf=requestAnimationFrame(loop)};loop();
+  $('tap').onclick=()=>{const now=performance.now(),fast=now-last<700;last=now;const inz=zones.some(([a,b])=>x>=a&&x<=b);
+    if(fast){h=Math.max(0,h-2);msg($('m6'),'Çok hızlı! Ritim rüzgâra dönüştü.','r')}
+    else if(inz){h++;msg($('m6'),phase?'Ejder bir an sustu, ninni araya girdi.':'Durgun bir koridor açıldı.','g')}
+    else{h=Math.max(0,h-1);msg($('m6'),'Rüzgâr seni itti.','r')}
+    ui();
+    if(h>=goal[phase]){if(phase===0){phase=1;h=0;zones=[[22,30],[48,55],[78,85]];mz();$('h6').textContent='Çığlık Ejderi';$('p6').innerHTML='Ejder\'in bağırışlarının arasındaki kısa sessizliklere yumuşak bir ritim yerleştir. Saldırmak onu büyütür. Sessizlikler daha kısa, çubuk daha hızlı.';ui();msg($('m6'),'Hortumun gözüne ulaştın. Ejder uyanıyor...','r')}
+      else{cancelAnimationFrame(raf);$('tap').disabled=true;msg($('m6'),'Ejder kendi çığlığının altında bir ninni duydu ve bulutlara dağıldı.','g');setTimeout(done,1400)}}};
+  ui();
+},
+// 7. Ters labirent
+mirror(st,done){
+  const M=['#######','#S.o..#','#.#o#.#','#o..#.#','#.#o.o#','#..#.G#','#######'];
+  let pos=[1,1],rev=new Set(),moves=0;
+  st.innerHTML=`<h3>Ters avlu</h3><p>Yönler tersine döndü: ← sağa, ↑ aşağı götürür. Kesik çizgili boşluklar ancak yanlarında <b>Dur</b>duğunda köprüye dönüşür. Altın aynaya ulaş.</p><div class="hud"><span>Hamle <b id="mv">0</b></span></div><div class="grid" id="g7" style="grid-template-columns:repeat(7,minmax(0,1fr));max-width:380px"></div><div class="msg" id="m7"></div><div class="row"><button data-d="0,-1">↑</button><button data-d="-1,0">←</button><button data-d="1,0">→</button><button data-d="0,1">↓</button><button class="alt" id="stop">Dur</button></div>`;
+  const draw=()=>{let h='';for(let y=0;y<7;y++)for(let x=0;x<7;x++){const ch=M[y][x],k=x+','+y;let cl=ch==='#'?'x':ch==='o'?'gap'+(rev.has(k)?' rev':''):ch==='G'?'e':'n';h+=`<div class="c ${cl}">${pos[0]===x&&pos[1]===y?LAL:ch==='G'?'Ç':''}</div>`}$('g7').innerHTML=h;$('mv').textContent=moves};
+  const mv=(dx,dy)=>{dx=-dx;dy=-dy;const nx=pos[0]+dx,ny=pos[1]+dy,ch=M[ny][nx];moves++;
+    if(ch==='#'){msg($('m7'),'Aynaya çarptın.','r');return draw()}
+    if(ch==='o'&&!rev.has(nx+','+ny)){msg($('m7'),'Boşluğa düştün! Avlunun başına döndün.','r');pos=[1,1];rev.clear();return draw()}
+    pos=[nx,ny];msg($('m7'),'');draw();
+    if(ch==='G'){msg($('m7'),'Gerçek Lal sensin. Ayna çatladı.','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(done,1100)}};
+  st.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.d.split(',').map(Number);mv(a,c)});
+  $('stop').onclick=()=>{moves++;let n=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const x=pos[0]+a,y=pos[1]+b;if(M[y][x]==='o'&&!rev.has(x+','+y)){rev.add(x+','+y);n++}});msg($('m7'),n?'Durdun ve sessizlikten bir köprü belirdi.':'Durdun ama yanında boşluk yok.',n?'g':'');draw()};
+  const kd=e=>{if(!$('g7'))return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}else if(e.key===' '){e.preventDefault();$('stop').click()}};KEYH=kd;
+  draw();
+},
+// 8. Kavanozlar
+jars(st,done){
+  const good=['Bir bebeğin ilk kahkahası','Bayram sabahı ninnisi','Bir dostun "geldim" demesi','Kayıp bir köpeğin adı','Yağmurun çatıdaki sesi','Bir öğretmenin "aferin"i','İçten bir teşekkür'];
+  const bad=['"Sen hiçbir şey yapamazsın"','Hırsla çarpılan bir kapı','Alaycı bir gülüş','Tutulmayacak bir yemin','"Seni istemiyoruz"'];
+  const fresh=()=>shuffle([...good.map(t=>[t,1]),...bad.map(t=>[t,0])]);
+  let J=fresh(),i=0,hgt=40,tm,left;
+  st.innerHTML=`<h3>Çatlayan kavanozlar</h3><p>Her kavanoz birkaç saniye içinde açılacak. İyi sesleri <b>serbest bırak</b>, kırıcı sözleri <b>anıtta tut</b>. Adaların yüksekliği 75'i geçmeli.</p><div class="hud"><span>Adaların yüksekliği <b id="hg">40</b></span><span>Kavanoz <b id="jn">1</b>/12</span></div><div class="bar"><i id="hb" style="width:40%"></i></div><div class="jar" id="jr"></div><div class="bar"><i id="tb" style="width:100%;background:var(--coral)"></i></div><div class="msg" id="m8"></div><div class="row"><button class="hot" id="rel">Serbest bırak</button><button class="alt" id="keep">Anıtta tut</button></div>`;
+  const ui=()=>{$('hg').textContent=hgt;$('hb').style.width=Math.max(0,Math.min(100,hgt))+'%';$('jn').textContent=Math.min(i+1,12)};
+  const next=()=>{clearInterval(tm);if(i>=J.length)return end();$('jr').textContent=J[i][0];left=50;$('tb').style.width='100%';ui();
+    tm=setInterval(()=>{if(!document.body.contains($('tb')))return clearInterval(tm);left--;$('tb').style.width=(left*2)+'%';if(left<=0){hgt-=6;msg($('m8'),'Kavanoz kendi kendine çatladı!','r');i++;next()}},100)};
+  const pick=v=>{if(i>=J.length)return;const ok=J[i][1]===v;hgt+=ok?5:-10;msg($('m8'),ok?(v?'Ses adalara uçtu.':'Anıta eklendi, herkes hatırlayacak.'):(v?'Kırıcı bir söz serbest kaldı, adalar ağırlaştı.':'İyi bir ses kilitli kaldı.'),ok?'g':'r');i++;next()};
+  const end=()=>{ui();if(hgt>=75){msg($('m8'),'Adalar yükselmeye başladı. Şimdi Seda\'nın karşısındasın...','g');st.querySelectorAll('button').forEach(b=>b.disabled=true);setTimeout(done,1500)}
+    else{msg($('m8'),`Adalar yeterince yükselmedi (${hgt}). Kavanozlar yeniden diziliyor.`,'r');setTimeout(()=>{J=fresh();i=0;hgt=40;next()},1800)}};
+  $('rel').onclick=()=>pick(1);$('keep').onclick=()=>pick(0);
+  next();
+}
+};
+
+function start(d){
+  if(d&&d.done)S=d;else{try{const x=JSON.parse(localStorage.getItem('yanki-v1'));if(x&&x.done)S=x}catch(e){}}
+  dots();
+  $('startBtn').textContent=S.done.length?`${Math.min(S.done.length+1,8)}. bölümden devam et`:'Yolculuğa başla';
+  $('startBtn').onclick=()=>openCh(S.done.length>=8?7:Math.min(S.done.length,7));
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
