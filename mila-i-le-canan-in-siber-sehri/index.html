@@ -76,6 +76,7 @@
         let gameActive = true;
         let obstacles = [];
         let frame = 0;
+        let started = false; // Oyun, oyuncu ilk tuşa basınca başlar
 
         const player = {
             x: 100,
@@ -122,6 +123,7 @@
             player.y = canvas.height / 2;
             player.dy = 0;
             gameActive = true;
+            started = false;
             gameOverEl.style.display = 'none';
             scoreEl.innerText = score;
             animate();
@@ -129,6 +131,10 @@
 
         function update() {
             if (!gameActive) return;
+            if (!started) {
+                if (keys['ArrowUp'] || keys['KeyW'] || keys['Space']) started = true;
+                else return;
+            }
 
             // Hareket Kontrolü
             if (keys['ArrowUp'] || keys['KeyW']) player.dy += player.thrust;
@@ -197,6 +203,13 @@
             });
 
             ctx.shadowBlur = 0;
+            if (!started) {
+                ctx.fillStyle = '#00ffcc';
+                ctx.font = 'bold 26px Courier New, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('BAŞLAMAK İÇİN ↑ YA DA W TUŞUNA BAS', canvas.width / 2, canvas.height / 2 - 40);
+                ctx.textAlign = 'start';
+            }
         }
 
         function animate() {
