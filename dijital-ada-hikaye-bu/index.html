@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakırköy BİLSEM Dijital Ada</title>
+<meta name="claude:search" content="Bakırköy BİLSEM Dijital Ada, ilkokul ve ortaokul öğrencileri için 8 haftalık dijital oyun hikâye atölyesini oynanabilir bir macera haritasına dönüştüren tarayıcı oyunudur. Oyuncu bir kahraman seçer, ada üzerindeki 8 durağı sırayla açar ve her durakta sınıflandırma, eşleştirme, dallanan hikâye, kural yazma, robot kodlama ve oyun testi gibi mini oyunlar oynar. Kazandığı ürünler Oyun Defteri'nde toplanır ve son durakta oyun festivali ile sertifika gelir. Deniz mavisi ve kum rengi, çizgi film tarzı bir ada haritası görünümündedir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf1dc,#0b1a2a);--ink:light-dark(#1b2733,#f4ecdc);--soft:light-dark(#5a6470,#b9c2cc);--sea:light-dark(#0e5a8a,#0a3352);--sea2:light-dark(#1777b0,#0f4670);--sand:light-dark(#f3d79e,#c9a868);--card:light-dark(#fffaf0,#132a40);--line:light-dark(#e3cfa6,#28445f);--coral:#ff5a4e;--leaf:#3c9a4a;--gold:#f6b500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 16px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--coral);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:18px 16px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;max-width:60ch}.slogan{font-family:'Baloo 2',sans-serif;font-size:clamp(18px,2.6vw,24px);font-weight:800;color:#ffd23f}
+.score{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:800;display:flex;gap:8px;align-items:center}
+.pill svg{flex:none}
+</style>
+<header>
+  <div class="in">
+    <div>
+      <h1>Bakırköy BİLSEM Dijital Ada</h1>
+      <p class="slogan">8 Durak, Her durakta bir görev! Ürünü kaydetmeyi unutma.</p>
+    </div>
+    <div class="score">
+      <span class="pill" id="heroPill"></span>
+      <span class="pill"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="#f6b500"/></svg><span id="starCount">0</span>/24</span>
+      <button class="ghost" id="resetBtn" style="color:#fff;border-color:rgba(255,255,255,.4)">Baştan başla</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{background:var(--sea2);border-radius:20px;overflow:hidden;position:relative}
+#map{display:block;width:100%;height:auto}
+.node{cursor:pointer}.node.lock{cursor:not-allowed}
+.node:focus{outline:none}.node:focus-visible circle.ring{stroke:var(--gold);stroke-width:6}
+.hint{color:var(--soft);font-size:14px;margin:8px 4px 0}
+aside{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;align-self:start}
+aside h2{font-size:28px}
+.prod{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.prod li{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;color:var(--soft)}
+.prod li.got{color:var(--ink);background:light-dark(#fdebc4,#1b3a57)}
+.prod b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--line);font-size:13px}
+.prod li.got b{background:var(--leaf);color:#fff}
+.mine{margin-top:16px;border-top:2px dashed var(--line);padding-top:12px;font-size:15px}
+.mine h3{font-size:20px;margin-bottom:6px}
+.mine p{margin:4px 0}
+</style>
+<main>
+  <section>
+    <div class="mapwrap"><svg id="map" viewBox="0 0 1000 560" role="img" aria-label="Bakırköy BİLSEM Dijital Ada haritası, 8 durak"></svg></div>
+    <p class="hint">Açık duraklara tıkla. Kilitli duraklar bir önceki görev bitince açılır; kapılar 2., 4. ve 6. haftadan sonra açılır.</p>
+  </section>
+  <aside>
+    <h2>Oyun Defteri</h2>
+    <ul class="prod" id="prodList"></ul>
+    <div class="mine" id="mine"></div>
+  </aside>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,20,35,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+.ov.on{display:flex}
+.modal{background:var(--card);color:var(--ink);border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{background:var(--sea);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1}
+.mhead h2{font-size:clamp(24px,4vw,32px)}
+.mhead small{display:block;opacity:.85;font-size:14px}
+.mhead button{background:rgba(255,255,255,.15);color:#fff}
+.mbody{padding:20px}
+.goal{background:light-dark(#fdebc4,#1b3a57);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:700}
+.chip.on{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.chip.ok{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.chip.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font-family:'Baloo 2',sans-serif;font-size:clamp(22px,4vw,30px);text-align:center;padding:24px 12px;border:3px dashed var(--line);border-radius:16px;margin:10px 0}
+.row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fb{min-height:28px;font-weight:800;text-align:center;margin:8px 0}
+.fb.g{color:var(--leaf)}.fb.r{color:var(--coral)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cols .chip{width:100%;text-align:start}
+.story{font-size:18px;background:light-dark(#eef6fb,#0f3150);border-radius:14px;padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:420px;margin:10px auto;background:var(--line);padding:4px;border-radius:12px}
+.cell{aspect-ratio:1;border-radius:8px;background:var(--bg);display:grid;place-items:center}
+.cell.w{background:light-dark(#8a6a3c,#3e2e18)}
+.cell svg{width:80%;height:80%}
+.cmds{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;background:var(--bg);border-radius:10px;padding:6px;margin:8px 0;font-size:20px;font-weight:800}
+.cmds span{background:var(--sea2);color:#fff;border-radius:6px;padding:2px 8px}
+.cmds span.now{background:var(--coral)}
+.fbrow{border:2px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.fbrow p{margin:0 0 6px;font-weight:700}
+.k{color:#1b2733}
+.done{text-align:center;padding:10px}
+.done .stars{font-size:0;margin:10px 0}
+.cert{border:6px double var(--gold);border-radius:18px;padding:22px;text-align:center;margin-top:14px;background:light-dark(#fffdf6,#10263b)}
+.cert h3{font-size:34px}
+.gcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.visitors{display:flex;gap:6px;justify-content:center;min-height:40px;margin:10px 0}
+.visitors svg{animation:pop .4s both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+label{font-weight:800;display:block;margin:12px 0 4px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="mhead"><div><small id="mWeek"></small><h2 id="mTitle"></h2></div><button id="mClose" aria-label="Kapat">Kapat</button></div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<div class="ov" id="startOv" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="modal">
+    <div class="mhead"><div><small>Atölyeye hoş geldin</small><h2 id="sTitle">Kahramanını seç</h2></div></div>
+    <div class="mbody">
+      <p><b>8 Durak, Her durakta bir görev! Ürünü kaydetmeyi unutma.</b></p><p>Bakırköy BİLSEM Dijital Ada'da 8 durak seni bekliyor. Önce adını yaz ve kahramanını seç.</p>
+      <label for="heroName">Kahramanının adı</label>
+      <input id="heroName" maxlength="20" placeholder="Örneğin: Ada">
+      <label>Kahramanın</label>
+      <div class="chips" id="spritePick"></div>
+      <button class="btn" id="startBtn" disabled>Maceraya başla</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const W=[
+ {t:'Oyunlar da hikâye anlatır',s:'Oyun dedektifi',k:'Bir oyundaki hikâye öğelerini kurallardan ayırt et.',p:'Oyun analizi kartı',x:120,y:470},
+ {t:'Kahramanım ve dünyası',s:'Kahraman',k:'Amacı, korkusu ve gücü olan bir kahraman ve dünyasını yarat.',p:'Karakter kartı ve dünya haritası',x:280,y:405},
+ {t:'Hedef, engel ve çatışma',s:'Omurga',k:'Hikâye omurgasını sırala, engelleri oyun mekaniğine çevir.',p:'Hikâye omurgası',x:190,y:265},
+ {t:'Seçimler ve dallanan yollar',s:'Seçimler',k:'Dallanan bir hikâyeyi oyna, en az iki farklı son keşfet.',p:'Dallanma şeması',x:360,y:160},
+ {t:'Kâğıttan oyuna: prototip',s:'Kurallar',k:'Kural kartını yaz, iyi kuralın nasıl olduğunu öğren.',p:'Kural kartı ve kâğıt prototip',x:540,y:250},
+ {t:'Dijital prototip',s:'Kodlama',k:'Robota komut ver, kahramanı hedefe ulaştır.',p:'Oynanabilir ilk sürüm',x:650,y:420},
+ {t:'Oyun testi ve geliştirme',s:'Test',k:'Test geri bildirimlerini doğru ipucu anahtarıyla eşleştir.',p:'Test raporu ve 2. sürüm',x:820,y:330},
+ {t:'Oyun festivali',s:'Festival',k:'Oyununu tanıt, ziyaretçilerden yıldız topla.',p:'Final sürüm ve sunum',x:880,y:140}
+];
+const GATES=[{a:1,x:235,y:335,t:'Kahraman ve hedef hazır'},{a:3,x:450,y:205,t:'Omurga ve şema hazır'},{a:5,x:735,y:375,t:'Oyun baştan sona oynanıyor'}];
+const SPR={kasif:'Kâşif',robot:'Robot',kedi:'Kedi',sovalye:'Şövalye'};
+const KEY='hikaye-adasi-v1';
+let S;
+const fresh=()=>({hero:null,done:{},nb:{}});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const star=(f,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${f?'#f6b500':'none'}" stroke="#f6b500" stroke-width="1.6"/></svg>`;
+
+function spr(t){
+  const sk='#f5c9a0';
+  if(t==='robot')return `<rect x="14" y="26" width="20" height="16" rx="4" fill="#6f8fb3"/><rect x="13" y="8" width="22" height="18" rx="5" fill="#9bb6d3"/><line x1="24" y1="8" x2="24" y2="3" stroke="#556" stroke-width="2"/><circle cx="24" cy="3" r="2.5" fill="#ff5a4e"/><circle cx="19" cy="17" r="3" fill="#1b2733"/><circle cx="29" cy="17" r="3" fill="#1b2733"/><rect x="19" y="22" width="10" height="2" rx="1" fill="#1b2733"/>`;
+  if(t==='kedi')return `<rect x="15" y="27" width="18" height="15" rx="7" fill="#f08a2e"/><polygon points="13,14 15,3 22,10" fill="#f08a2e"/><polygon points="35,14 33,3 26,10" fill="#f08a2e"/><circle cx="24" cy="17" r="11" fill="#f5a04e"/><circle cx="20" cy="16" r="2" fill="#1b2733"/><circle cx="28" cy="16" r="2" fill="#1b2733"/><path d="M22 21q2 2 4 0" stroke="#1b2733" fill="none" stroke-width="1.5"/><line x1="12" y1="19" x2="18" y2="20" stroke="#1b2733"/><line x1="36" y1="19" x2="30" y2="20" stroke="#1b2733"/>`;
+  if(t==='sovalye')return `<rect x="14" y="27" width="20" height="15" rx="5" fill="#a8b0ba"/><path d="M13 22a11 11 0 0 1 22 0v4H13z" fill="#c8ced6"/><rect x="16" y="17" width="16" height="3" rx="1.5" fill="#1b2733"/><path d="M24 11q6-9 10-6-4 1-6 7z" fill="#ff5a4e"/><circle cx="24" cy="34" r="3" fill="#f6b500"/>`;
+  return `<rect x="15" y="27" width="18" height="15" rx="5" fill="#ff5a4e"/><circle cx="24" cy="18" r="9" fill="${sk}"/><circle cx="21" cy="18" r="1.6" fill="#1b2733"/><circle cx="27" cy="18" r="1.6" fill="#1b2733"/><path d="M21 22q3 2 6 0" stroke="#1b2733" fill="none" stroke-width="1.5"/><ellipse cx="24" cy="11" rx="14" ry="3" fill="#8a5a2b"/><rect x="17" y="3" width="14" height="8" rx="3" fill="#a56d36"/>`;
+}
+const sprite=(t,s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${spr(t)}</svg>`;
+
+const unlocked=n=>n===0||!!S.done[n-1];
+const totalStars=()=>Object.values(S.done).reduce((a,b)=>a+b,0);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function drawMap(){
+  const pts=W.map(w=>`${w.x},${w.y}`).join(' ');
+  let h=`<defs><pattern id="wv" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15q15-10 30 0t30 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/></pattern></defs>
+  <rect width="1000" height="560" fill="url(#wv)"/>
+  <path d="M60 500C20 420 90 330 120 260C150 170 230 90 360 90C470 90 520 150 600 170C720 200 760 110 860 80C960 55 985 170 950 260C920 340 960 430 880 480C800 530 700 520 600 500C480 480 400 530 280 525C170 520 90 540 60 500Z" fill="var(--sand)" stroke="rgba(255,255,255,.6)" stroke-width="6"/>
+  <path d="M600 330c40-20 80-10 90 20" fill="none" stroke="#2f7fb3" stroke-width="14" stroke-linecap="round" opacity=".55"/>`;
+  [[70,400],[300,300],[460,120],[720,190],[930,360],[560,470],[420,420],[760,480],[100,300]].forEach(([x,y],i)=>{h+=`<g><rect x="${x-3}" y="${y}" width="6" height="14" fill="#7a4f25"/><circle cx="${x}" cy="${y-4}" r="${12+i%3*3}" fill="var(--leaf)"/></g>`});
+  h+=`<polyline points="${pts}" fill="none" stroke="#7a4f25" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+  GATES.forEach(g=>{const op=!!S.done[g.a];h+=`<g><rect x="${g.x-16}" y="${g.y-22}" width="32" height="40" rx="14" fill="${op?'#3c9a4a':'#7a4f25'}" stroke="#fff" stroke-width="3"/><circle cx="${g.x+7}" cy="${g.y}" r="3" fill="#f6b500"/><text x="${g.x}" y="${g.y+38}" text-anchor="middle" font-size="15" font-weight="800" fill="#4a2f12" font-family="Nunito">${op?'Açık: ':''}${g.t}</text></g>`});
+  W.forEach((w,i)=>{
+    const ok=unlocked(i),d=S.done[i],lbl=`${i+1}. hafta: ${w.t}${d?', tamamlandı':ok?', açık':', kilitli'}`;
+    const fill=d?'#3c9a4a':ok?'#ff5a4e':'#9a8f80';
+    let st='';if(d){for(let k=0;k<3;k++)st+=`<path transform="translate(${w.x-33+k*22},${w.y-60}) scale(.8)" d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${k<d?'#f6b500':'#fff'}" stroke="#b07d00"/>`}
+    h+=`<g class="node${ok?'':' lock'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(lbl)}">
+      <circle class="ring" cx="${w.x}" cy="${w.y}" r="30" fill="${fill}" stroke="#fff" stroke-width="5"/>
+      <text x="${w.x}" y="${w.y+10}" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="'Baloo 2',sans-serif">${ok?i+1:'?'}</text>
+      <rect x="${w.x-58}" y="${w.y+38}" width="116" height="26" rx="13" fill="rgba(255,250,240,.92)"/>
+      <text x="${w.x}" y="${w.y+56}" text-anchor="middle" font-size="15" font-weight="800" fill="#1b2733" font-family="Nunito">${w.s}</text>${st}</g>`;
+  });
+  if(S.hero){let cur=W.findIndex((w,i)=>!S.done[i]);if(cur<0)cur=7;const w=W[cur];h+=`<svg x="${w.x+24}" y="${w.y-72}" width="56" height="56" viewBox="0 0 48 48">${spr(S.hero.sprite)}</svg>`}
+  $('map').innerHTML=h;
+}
+
+function drawSide(){
+  $('prodList').innerHTML=W.map((w,i)=>`<li class="${S.done[i]?'got':''}"><b>${S.done[i]?'✓':i+1}</b>${w.p}</li>`).join('');
+  $('starCount').textContent=totalStars();
+  $('heroPill').innerHTML=S.hero?`${sprite(S.hero.sprite,26)}${esc(S.hero.name)}`:'Kahraman yok';
+  const n=S.nb,nm=S.hero?esc(S.hero.name):'';
+  let m='<h3>Benim oyunum</h3>';
+  if(!n.want)m+='<p style="color:var(--soft)">Görevleri tamamladıkça oyununun hikâyesi burada birikecek.</p>';
+  else{
+    m+=`<p><b>${nm}</b> ${esc(n.want).toLocaleLowerCase('tr')} istiyor.</p><p>Korkusu: ${esc(n.fear)} · Gücü: ${esc(n.power)} · Zayıf yanı: ${esc(n.weak)}</p><p>Dünya: ${(n.zones||[]).map(esc).join(', ')} · Gizli yer: ${esc(n.secret)}</p>`;
+    if(n.endings)m+=`<p>Keşfedilen sonlar: ${n.endings.length}</p>`;
+    if(n.win)m+=`<p>Kurallar: ${esc(n.win)}. ${esc(n.lose)}. ${esc(n.turn)}.</p>`;
+    if(n.gameName)m+=`<p>Oyunun adı: <b>${esc(n.gameName)}</b></p>`;
+  }
+  $('mine').innerHTML=m;
+}
+function render(){drawMap();drawSide()}
+
+let curWeek=-1,lastFocus=null;
+function openWeek(i){
+  if(!unlocked(i))return;
+  curWeek=i;lastFocus=document.activeElement;
+  const w=W[i];
+  $('mWeek').textContent=`${i+1}. hafta · ${w.s}`;$('mTitle').textContent=w.t;
+  const b=$('mBody');b.innerHTML=`<div class="goal"><b>Görev:</b> ${w.k}</div><div id="g"></div>`;
+  G[i]($('g'),stars=>finish(i,stars));
+  $('ov').classList.add('on');$('mClose').focus();
+}
+function closeWeek(){$('ov').classList.remove('on');curWeek=-1;render();lastFocus?.focus?.()}
+function finish(i,stars){
+  S.done[i]=Math.max(S.done[i]||0,stars);save();render();
+  const g=$('g');
+  const next=i<7?`<button class="btn" id="nextBtn">${i+2}. haftaya geç</button>`:'';
+  const gate=GATES.find(x=>x.a===i);
+  g.insertAdjacentHTML('beforeend',`<div class="done"><h3 style="font-size:28px">Görev tamam!</h3><div class="stars">${star(stars>0,40)}${star(stars>1,40)}${star(stars>2,40)}</div><p>Oyun Defteri'ne eklendi: <b>${W[i].p}</b></p>${gate?`<p>Kapı açıldı: <b>${gate.t}</b></p>`:''}<div class="row2">${next}<button class="ghost" id="mapBtn">Haritaya dön</button></div></div>`);
+  $('mapBtn').onclick=closeWeek;
+  if($('nextBtn'))$('nextBtn').onclick=()=>openWeek(i+1);
+  g.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const starsBy=m=>m===0?3:m<=2?2:1;
+
+const G=[
+// 1. hafta
+(el,done)=>{
+  const cards=shuffle([['Prensesi kurtar','h'],['Her oyuncunun 3 canı var','k'],['Ejderha köyü yaktı','h'],['Altın toplayınca puan kazanırsın','k'],['Kahraman kayıp kardeşini arıyor','h'],['Süre bitince oyun biter','k'],['Gizemli harita büyükbabadan kaldı','h'],['Engele değince başa dönersin','k']]);
+  let i=0,m=0;
+  el.innerHTML=`<p>Oyunlarda bazı şeyler <b>hikâye</b> anlatır, bazıları <b>kural</b> koyar. Kartı doğru kutuya gönder.</p><div class="big" id="c1"></div><div class="row2"><button class="btn" data-a="h">Hikâye</button><button class="btn" style="background:var(--sea2)" data-a="k">Kural</button></div><div class="fb" id="f1"></div><p style="text-align:center;color:var(--soft)" id="n1"></p>`;
+  const show=()=>{$('c1').textContent=cards[i][0];$('n1').textContent=`${i+1} / ${cards.length}`};show();
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    if(i>=cards.length)return;
+    const f=$('f1');
+    if(b.dataset.a===cards[i][1]){f.className='fb g';f.textContent='Doğru!';i++;if(i<cards.length)show();else{el.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);done(starsBy(m))}}
+    else{m++;f.className='fb r';f.textContent=cards[i][1]==='h'?'Bu bir hikâye öğesi: kahramanı ya da olayı anlatıyor.':'Bu bir kural: oyunun nasıl oynandığını söylüyor.'}
+  });
+},
+// 2. hafta
+(el,done)=>{
+  const groups=[['want','Kahramanın ne istiyor?',['Kayıp hazineyi bulmak','Köyünü kurtarmak','En iyi arkadaşını bulmak','Eve dönmek'],1],['fear','Neden korkuyor?',['Karanlık','Yükseklik','Yalnız kalmak','Su'],1],['power','Süper gücü ne?',['Uçabilmek','Hayvanlarla konuşmak','Görünmez olmak','Zamanı durdurmak'],1],['weak','Zayıf yanı ne?',['Çok sabırsız','Çabuk korkar','Yönünü kaybeder','Herkese güvenir'],1],['zones','Dünyanın 3 bölgesini seç',['Buz Vadisi','Mantar Ormanı','Bulut Şehri','Lav Mağarası','Kum Çölü','Batık Kent'],3],['secret','Gizli yer nerede?',['Şelalenin arkası','Eski kuyunun dibi','Kütüphanedeki gizli raf'],1]];
+  const pick={};
+  el.innerHTML=`<div class="gcard"><div>${sprite(S.hero.sprite,96)}</div><div><h3 style="font-size:24px">${esc(S.hero.name)}</h3><p style="margin:4px 0;color:var(--soft)">Karakter kartını doldur. Burada yanlış cevap yok; sen karar verirsin.</p></div></div>`+groups.map(([id,q,o,max])=>`<label>${q}</label><div class="chips" data-g="${id}" data-max="${max}">${o.map(x=>`<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`).join('')+`<button class="btn" id="b2" disabled>Karakter kartını kaydet</button>`;
+  el.querySelectorAll('[data-g]').forEach(g=>{const id=g.dataset.g,max=+g.dataset.max;pick[id]=[];
+    g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const v=c.dataset.v,a=pick[id];
+      if(a.includes(v))a.splice(a.indexOf(v),1);else{if(a.length>=max)a.shift();a.push(v)}
+      g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',a.includes(x.dataset.v)));
+      $('b2').disabled=!groups.every(([gid,,,mx])=>pick[gid].length===mx);
+    })});
+  $('b2').onclick=()=>{groups.forEach(([id,,,max])=>S.nb[id]=max>1?pick[id].slice():pick[id][0]);$('b2').disabled=true;done(3)};
+},
+// 3. hafta
+(el,done)=>{
+  const order=['Başlangıç','Sorun','Engeller','Büyük karşılaşma','Son'];
+  const pairs=[['Köprü yıkık','Zıplama'],['Kapı kilitli','Anahtar bulma'],['Bekçi uyanık','Gizlenme'],['Yol kayayla kapalı','İtme ve güç']];
+  let k=0,m=0,sel=null,matched=0;
+  el.innerHTML=`<h3 style="font-size:22px">1. Hikâye omurgasını sırala</h3><p>Kutulara hikâyenin akış sırasıyla tıkla.</p><div class="chips" id="om">${shuffle(order).map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" id="f3a"></div>
+  <div id="p2" hidden><h3 style="font-size:22px">2. Engeli oyun mekaniğine çevir</h3><p>Önce soldan bir engel, sonra sağdan ona uyan mekaniği seç.</p><div class="cols"><div class="chips" id="en">${shuffle(pairs).map(p=>`<button class="chip" data-v="${p[0]}">${p[0]}</button>`).join('')}</div><div class="chips" id="me">${shuffle(pairs).map(p=>`<button class="chip" data-v="${p[1]}">${p[1]}</button>`).join('')}</div></div><div class="fb" id="f3b"></div></div>`;
+  $('om').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.classList.contains('ok'))return;
+    if(c.dataset.v===order[k]){c.classList.add('ok');c.textContent=`${k+1}. ${c.dataset.v}`;k++;$('f3a').className='fb g';$('f3a').textContent=k<5?'Güzel, devam!':'Omurga hazır!';if(k===5)$('p2').hidden=false}
+    else{m++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('f3a').className='fb r';$('f3a').textContent=`Sırada "${order[k]}" var mı? Tekrar düşün.`}
+  });
+  $('en').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.classList.contains('ok'))return;sel=c;$('en').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c))});
+  $('me').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(!sel||c.classList.contains('ok'))return;
+    const p=pairs.find(p=>p[0]===sel.dataset.v);
+    if(p[1]===c.dataset.v){sel.classList.remove('on');sel.classList.add('ok');c.classList.add('ok');sel=null;matched++;$('f3b').className='fb g';$('f3b').textContent='Eşleşti!';if(matched===4)done(starsBy(m))}
+    else{m++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('f3b').className='fb r';$('f3b').textContent='Bu mekanik o engele pek uymuyor.'}
+  });
+},
+// 4. hafta
+(el,done)=>{
+  const nm=esc(S.hero.name);
+  const N={s:[`${nm} Mantar Ormanı'nın girişinde. Önünde iki yol var.`,[['Işıklı patikaya git','a'],['Karanlık tünele gir','b']]],
+    a:[`Patikada konuşan bir baykuş ${nm}'e bir bilmece soruyor.`,[['Bilmeceyi çöz','e1'],['Baykuşu geçip koş','e2']]],
+    b:[`Tünelde kilitli, eski bir sandık var.`,[['Anahtarı ara','e3'],['Sandığı bırak, ilerle','e2']]],
+    e1:['Bilge son: Baykuş, saklı köye giden yeni bir harita veriyor.'],e2:['Aceleci son: Yol bir çıkmaza çıkıyor. Baştan dene!'],e3:['Hazine sonu: Sandıktan kayıp kardeşin mektubu çıkıyor.']};
+  const found=new Set();
+  el.innerHTML=`<p>Bir oyuncu gibi oyna. Her seçim hikâyeyi değiştirir. En az <b>2 farklı son</b> bul.</p><div class="story" id="st"></div><div class="row2" id="ch"></div><p class="fb" id="f4"></p><div class="row2"><button class="btn" id="b4" disabled>Dallanma şemasını kaydet</button></div>`;
+  const go=id=>{const [t,c]=N[id];$('st').innerHTML=t;
+    if(c){$('ch').innerHTML=c.map(([l,to])=>`<button class="btn" style="background:var(--sea2)" data-to="${to}">${l}</button>`).join('');$('ch').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.to))}
+    else{found.add(id);$('ch').innerHTML=`<button class="ghost" id="again">Baştan oyna</button>`;$('again').onclick=()=>go('s');$('f4').className='fb g';$('f4').textContent=`Keşfedilen son: ${found.size} / 3`;$('b4').disabled=found.size<2}};
+  go('s');
+  $('b4').onclick=()=>{S.nb.endings=[...found];$('b4').disabled=true;done(found.size>=3?3:2)};
+},
+// 5. hafta
+(el,done)=>{
+  const R=[['win','Nasıl kazanılır?',['Hazineye ulaşırsan kazanırsın','Tüm anahtarları toplarsan kazanırsın','Kötü karakteri yenersen kazanırsın']],['lose','Nasıl kaybedilir?',['3 canın biterse kaybedersin','Süre biterse kaybedersin','Tuzağa düşersen başa dönersin']],['turn','Her turda ne yapılır?',['Her turda zar at ve ilerle','Her turda bir kart çek','Her turda iki adım git ya da bir eşya kullan']]];
+  const Q=[['Hangisi net bir kural?',['Bazen geri gidersin','Kırmızı kareye basarsan 2 kare geri gidersin','Şanslıysan kazanırsın'],1],['Kural kartında en fazla kaç kural olmalı?',['5','20','Sınır yok'],0],['Oyuncu bir kuralı anlamadıysa ne yaparsın?',['Kuralı daha kısa ve net yazarım','Daha çok kural eklerim','Kuralı gizli tutarım'],0]];
+  const pick={};let m=0,q=0;
+  el.innerHTML=`<h3 style="font-size:22px">1. Kural kartını yaz</h3>`+R.map(([id,l,o])=>`<label>${l}</label><div class="chips" data-r="${id}">${o.map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join('')}</div>`).join('')+`<div id="qz" hidden><h3 style="font-size:22px">2. İyi kural testi</h3><p id="qq" style="font-weight:800"></p><div class="chips" id="qo"></div><div class="fb" id="f5"></div></div>`;
+  const showQ=()=>{const [t,o]=Q[q];$('qq').textContent=`${q+1}/3 · ${t}`;$('qo').innerHTML=o.map((x,j)=>`<button class="chip" data-j="${j}">${x}</button>`).join('');
+    $('qo').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(+c.dataset.j===Q[q][2]){c.classList.add('ok');$('f5').className='fb g';$('f5').textContent='Doğru!';q++;setTimeout(()=>{if(q<3)showQ();else{$('qo').innerHTML='';$('qq').textContent='Kural kartın hazır.';done(starsBy(m))}},600)}else{m++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');$('f5').className='fb r';$('f5').textContent='Oyuncu bu kuralla ne yapacağını bilir mi? Tekrar dene.'}})};
+  el.querySelectorAll('[data-r]').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{pick[g.dataset.r]=c.dataset.v;g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    if(R.every(([id])=>pick[id])&&$('qz').hidden){Object.assign(S.nb,pick);$('qz').hidden=false;showQ();render()}else if(R.every(([id])=>pick[id])){Object.assign(S.nb,pick);render()}}));
+},
+// 6. hafta
+(el,done)=>{
+  const C=6,Rw=5,walls=['0,1','1,3','1,4','2,1','3,3','4,1','4,2'],start=[0,4],goal=[5,0];
+  let cmds=[],tries=0,run=false,pos=start.slice();
+  const D={U:[0,-1,'↑'],D:[0,1,'↓'],L:[-1,0,'←'],R:[1,0,'→']};
+  const flag='<svg viewBox="0 0 24 24"><rect x="5" y="3" width="2" height="19" fill="#7a4f25"/><path d="M7 3h12l-3 4 3 4H7z" fill="#ff5a4e"/></svg>';
+  el.innerHTML=`<p>Kahramanını bayrağa götürecek komutları sırayla ekle, sonra <b>Çalıştır</b>. Kahverengi kareler duvar. En kısa yol 9 komut.</p><div class="grid" id="gr"></div><div class="cmds" id="cm" aria-live="polite"></div><div class="row2">${Object.entries(D).map(([k,v])=>`<button class="btn" style="background:var(--sea2);font-size:22px;min-width:56px" data-d="${k}" aria-label="${{U:'Yukarı',D:'Aşağı',L:'Sola',R:'Sağa'}[k]}">${v[2]}</button>`).join('')}<button class="ghost" id="del">Sil</button><button class="ghost" id="clr">Temizle</button><button class="btn" id="run">Çalıştır</button></div><div class="fb" id="f6"></div>`;
+  const draw=(hl=-1)=>{let h='';for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const w=walls.includes(`${x},${y}`);h+=`<div class="cell${w?' w':''}">${x===pos[0]&&y===pos[1]?sprite(S.hero.sprite,40):x===goal[0]&&y===goal[1]?flag:''}</div>`}$('gr').innerHTML=h;
+    $('cm').innerHTML=cmds.length?cmds.map((c,i)=>`<span class="${i===hl?'now':''}">${D[c][2]}</span>`).join(''):'<span style="background:none;color:var(--soft);font-size:15px">Komut listesi boş</span>'};
+  draw();
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(run||cmds.length>=14)return;cmds.push(b.dataset.d);draw()});
+  $('del').onclick=()=>{if(!run){cmds.pop();draw()}};
+  $('clr').onclick=()=>{if(!run){cmds=[];pos=start.slice();draw()}};
+  $('run').onclick=()=>{if(run||!cmds.length)return;run=true;tries++;pos=start.slice();let i=0;const f=$('f6');f.textContent='';
+    const step=()=>{if(i>=cmds.length){run=false;if(pos[0]===goal[0]&&pos[1]===goal[1]){f.className='fb g';f.textContent='Hedefe ulaştın! İlk sürüm çalışıyor.';el.querySelectorAll('.row2 button').forEach(b=>b.disabled=true);done(tries===1?3:tries===2?2:1)}else{f.className='fb r';f.textContent='Komutlar bitti ama bayrağa ulaşamadın. Listeyi düzelt ve tekrar dene.'}return}
+      const [dx,dy]=D[cmds[i]],nx=pos[0]+dx,ny=pos[1]+dy;
+      if(nx<0||ny<0||nx>=C||ny>=Rw||walls.includes(`${nx},${ny}`)){run=false;draw(i);f.className='fb r';f.textContent=`${i+1}. komutta duvara çarptın. Gri anahtar: tek değişiklik yap, tekrar test et.`;pos=start.slice();return}
+      pos=[nx,ny];draw(i);i++;setTimeout(step,350)};
+    step()};
+},
+// 7. hafta
+(el,done)=>{
+  const K=[['Hedef','#ff9f1c'],['Engel','#ffd23f'],['Seçim','#3c9a4a'],['Son','#ff7eb6'],['Teknik','#a0a7b0']];
+  const F=[['"Ne yapmam gerektiğini anlamadım."','Hedef'],['"Çok kolaydı, 10 saniyede bitirdim."','Engel'],['"Hep aynı yoldan gittim, hiç karar vermedim."','Seçim'],['"Kazandım ama hiçbir şey olmadı, oyun birden kapandı."','Son'],['"Karakter duvarın içinden geçiyor."','Teknik']];
+  let m=0,ok=0;
+  el.innerHTML=`<p>Arkadaşların oyununu test etti. Her geri bildirimi, sorunu çözecek <b>renkli ipucu anahtarıyla</b> eşleştir.</p>`+shuffle(F).map(([t,a],i)=>`<div class="fbrow" data-a="${a}"><p>${t}</p><div class="chips">${K.map(([n,c])=>`<button class="chip k" style="background:${c};border-color:${c}" data-v="${n}">${n} anahtarı</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.querySelectorAll('.fbrow').forEach(r=>r.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(r.dataset.ok)return;const fb=r.querySelector('.fb');
+    if(c.dataset.v===r.dataset.a){r.dataset.ok=1;fb.className='fb g';fb.textContent='Doğru anahtar! Bu düzeltme 2. sürüme eklendi.';r.querySelectorAll('.chip').forEach(x=>{if(x!==c)x.style.opacity=.3});ok++;if(ok===F.length)done(starsBy(m))}
+    else{m++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');fb.className='fb r';fb.textContent='Bu anahtar başka bir soruna yarar. Oyuncu tam olarak neyi yaşamış?'}}));
+},
+// 8. hafta
+(el,done)=>{
+  const n=S.nb,nm=esc(S.hero.name);
+  el.innerHTML=`<label for="gn">Oyununun adı</label><input id="gn" maxlength="40" value="${esc(n.gameName||`${S.hero.name} ve Kayıp Harita`)}">
+  <div class="gcard"><div>${sprite(S.hero.sprite,96)}</div><div><h3 style="font-size:24px" id="gt"></h3><p style="margin:6px 0">Tanıtım konuşman: "${nm} ${esc((n.want||'macera').toLocaleLowerCase('tr'))} istiyor ama ${esc((n.fear||'bilinmeyen').toLocaleLowerCase('tr'))} ondan korkuyor. ${(n.zones||[]).length?`${esc(n.zones.join(', '))} bölgelerinden geçmesi gerek.`:''} ${n.win?esc(n.win)+'.':''} En sevdiğim özellik: ${(n.endings||[]).length} farklı son!"</p></div></div>
+  <div class="row2"><button class="btn" id="fest">Festivali başlat</button></div><div class="visitors" id="vs" aria-live="polite"></div><div id="cert"></div>`;
+  const upd=()=>$('gt').textContent=$('gn').value||'Adsız oyun';upd();$('gn').oninput=upd;
+  $('fest').onclick=()=>{S.nb.gameName=$('gn').value.trim()||'Adsız oyun';$('fest').disabled=true;$('gn').disabled=true;let v=0;
+    const t=setInterval(()=>{$('vs').insertAdjacentHTML('beforeend',star(true,36));v++;if(v===5){clearInterval(t);
+      const tot=totalStars()+3-(S.done[7]||0),unvan=tot>=21?'Hikâye Ustası':tot>=15?'Oyun Tasarımcısı':'Genç Anlatıcı';
+      $('cert').innerHTML=`<div class="cert"><p style="margin:0;color:var(--soft)">Bakırköy BİLSEM Dijital Ada</p><h3>${unvan}</h3><p><b>${nm}</b> kahramanlı <b>${esc(S.nb.gameName)}</b> oyunuyla 8 haftalık atölyeyi tamamladı.</p><p>${tot} / 24 yıldız · 5 ziyaretçi yıldızı</p></div>`;
+      done(3)}},400)};
+}
+];
+
+function startScreen(){
+  let pick=null;
+  $('spritePick').innerHTML=Object.entries(SPR).map(([k,v])=>`<button class="chip" data-s="${k}" style="display:flex;gap:6px;align-items:center">${sprite(k,32)}${v}</button>`).join('');
+  const chk=()=>$('startBtn').disabled=!(pick&&$('heroName').value.trim());
+  $('spritePick').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{pick=c.dataset.s;$('spritePick').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));chk()});
+  $('heroName').oninput=chk;
+  $('startBtn').onclick=()=>{S.hero={name:$('heroName').value.trim(),sprite:pick};save();$('startOv').classList.remove('on');render();setTimeout(()=>openWeek(0),300)};
+  $('startOv').classList.add('on');$('heroName').focus();
+}
+
+$('map').addEventListener('click',e=>{const g=e.target.closest('.node');if(g)openWeek(+g.dataset.i)});
+$('map').addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openWeek(+g.dataset.i)}});
+$('mClose').onclick=closeWeek;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeWeek()});
+$('resetBtn').onclick=()=>{if($('resetBtn').dataset.sure){S=fresh();save();$('resetBtn').textContent='Baştan başla';delete $('resetBtn').dataset.sure;render();startScreen()}else{$('resetBtn').dataset.sure=1;$('resetBtn').textContent='Emin misin? Tekrar bas';setTimeout(()=>{delete $('resetBtn').dataset.sure;$('resetBtn').textContent='Baştan başla'},3000)}};
+
+function start(d){
+  S=d&&d.done?d:null;
+  if(!S){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(!S||!S.done)S=fresh();
+  render();
+  if(!S.hero)startScreen();
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
