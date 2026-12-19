@@ -1,0 +1,18 @@
+{
+  "aciklama": "Bu klasörler eski ya da tekrar eden sürümlerdir. Menüde gösterilmez; eski bağlantıları vercel.json yeni sürüme yönlendirir.",
+  "klasorler": {
+    "doruk-i-le-uzay-la-sonsuz-ucus": "doruk-ile-uzay-la-sonsuz-ucus",
+    "deniz-zombi": "deniz-in-zombi-oyunu",
+    "rise-of-kingdoms-mert": "mert-kralliklarin-yukselisi",
+    "ben-yazarim-o-da-soyler": "ali-ben-yazarim-o-da-soyler",
+    "eren-tower-defense": "eren-stratejik-tower-defense",
+    "eymen-arena": "eymen-arena-guncel",
+    "eymen-engine": "eymen-engine-guncel",
+    "eymen-kral": "eymen-kral-v6-1-guncel",
+    "eymen-zombi-defans": "eymen-zombi-30-gunluk-savas-guncel",
+    "eymen-zombi-guncelleme": "eymen-zombi-30-gunluk-savas-guncel",
+    "gokcegul-sisli-vadi": "gokcegul-un-sisli-vadisi",
+    "gokce-nin-sisli-vadisi": "gokcegul-un-sisli-vadisi",
+    "efe-nin-dunyasi": "efe-bs-2"
+  }
+}

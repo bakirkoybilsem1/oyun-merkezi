@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyun · BİLSEM Oyun Merkezi</title>
+<meta name="description" content="Bakırköy BİLSEM Dijital Oyun Tasarlama Atölyesi öğrencilerinin oyunları.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#0c0a24;--bar:#151236;--card:#1d1946;--line:#332d6e;--ink:#f4f2ff;--soft:#a9a3d6;--sun:#ffd23f;--pink:#ff6bb5;--mint:#3ee6a8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+button,a.btn{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:40px;min-width:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,a.btn:hover{border-color:var(--sun)}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.who{flex:1;display:flex;align-items:center;gap:10px;overflow:hidden}
+.who .em{font-size:26px;line-height:1}
+.who h1{font:600 18px/1.1 Fredoka,Nunito,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:6px}
+.lbl{display:inline}
+@media(max-width:760px){.lbl{display:none}.who h1{font-size:16px}#prev,#next{display:none}}
+.stage{position:relative;overflow:hidden;background:#000}
+.stage iframe{position:absolute;border:0;background:#000;transform-origin:0 0}
+.over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(8,6,28,.72) center/cover no-repeat;backdrop-filter:blur(6px);z-index:2;overflow:auto}
+.over.cover{background-image:linear-gradient(rgba(8,6,28,.78),rgba(8,6,28,.78)),var(--kapak)}
+.over[hidden]{display:none}
+.panel{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.panel .top{display:flex;gap:14px;align-items:center}
+.panel .em{font-size:44px;width:72px;height:72px;border-radius:18px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--pink),#7b5cff)}
+.panel h2{font:700 26px/1.1 Fredoka,Nunito,sans-serif;margin:0}
+.panel .meta{color:var(--soft);margin-top:4px}
+.panel p{margin:14px 0 0}
+.ctl{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctl b{color:var(--sun);display:block;font-size:13px;margin-bottom:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:#2a2560;color:var(--ink)}
+.warn{margin-top:12px;color:var(--sun);font-weight:700;font-size:14px}
+.go{margin-top:18px;width:100%;min-height:54px;font:700 20px Fredoka,Nunito,sans-serif;color:#1a1300;background:var(--sun);border:0;border-radius:16px}
+.go:hover{filter:brightness(1.05)}
+.err{text-align:center;padding:40px 16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="btn" href="index.html" aria-label="Oyun menüsüne dön">←<span class="lbl">Menü</span></a>
+    <div class="who"><span class="em" id="em">🎮</span><div><h1 id="ad">Oyun yükleniyor…</h1><small id="yapan"></small></div></div>
+    <div class="tools">
+      <button id="prev" aria-label="Önceki oyun">◀</button>
+      <button id="next" aria-label="Sonraki oyun">▶</button>
+      <button id="help" aria-label="Nasıl oynanır">?<span class="lbl">Nasıl oynanır</span></button>
+      <button id="reload" aria-label="Oyunu yeniden başlat">↻<span class="lbl">Yeniden</span></button>
+      <button id="fs" aria-label="Tam ekran">⛶</button>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <iframe id="game" title="Oyun" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen></iframe>
+    <div class="over" id="over"><div class="panel" id="panel"></div></div>
+  </main>
+</div>
+<script src="oyunlar.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=window.OYUNLAR||[];
+const params=new URLSearchParams(location.search);
+const slug=(params.get('o')||params.get('oyun')||'').toLowerCase();
+const i=list.findIndex(g=>g.slug===slug);
+const g=list[i];
+const game=$('game'),stage=$('stage'),over=$('over');
+const touch=matchMedia('(pointer:coarse)').matches;
+
+function fit(){
+  const W=stage.clientWidth,H=stage.clientHeight;
+  if(!g||!g.olcek){Object.assign(game.style,{left:0,top:0,width:W+'px',height:H+'px',transform:'none'});return}
+  const [w,h]=g.olcek,s=Math.min(W/w,H/h,3);
+  Object.assign(game.style,{width:w+'px',height:h+'px',left:Math.round((W-w*s)/2)+'px',top:Math.round((H-h*s)/2)+'px',transform:`scale(${s})`});
+}
+new ResizeObserver(fit).observe(stage);
+
+function panel(first){
+  const t=[g.kategori,g.uc_boyut&&'3D',g.klavye&&'Klavye gerekir',g.iki_oyuncu&&'Arkadaşınla oynanabilir'].filter(Boolean);
+  $('panel').innerHTML=`<div class="top"><div class="em">${esc(g.emoji)}</div><div><h2>${esc(g.ad)}</h2><div class="meta">${g.yapan?'Yapan: '+esc(g.yapan):'Bakırköy BİLSEM öğrencisi'}</div></div></div>
+  <p>${esc(g.aciklama)}</p>
+  <div class="ctl"><b>Nasıl oynanır?</b>${esc(g.kontrol)}</div>
+  <div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  ${g.klavye&&touch?'<div class="warn">Bu oyun klavye ile oynanır. Bilgisayarda oynaman daha iyi olur.</div>':''}
+  <button class="go" id="go">${first?'Oyna ▶':'Oyuna dön ▶'}</button>`;
+  over.hidden=false;
+  $('go').onclick=start;$('go').focus();
+}
+let loaded=false;
+function start(){over.hidden=true;over.classList.remove('cover');if(!loaded){loaded=true;game.src=g.slug+'/index.html';return}try{game.focus();game.contentWindow.focus()}catch(e){}}
+
+if(!g){
+  $('ad').textContent='Oyun bulunamadı';
+  $('panel').innerHTML=`<div class="err"><h2 style="font-family:Fredoka">Bu oyun bulunamadı</h2><p>Bağlantı eski ya da hatalı olabilir.</p><a class="btn" href="index.html">Oyun menüsüne dön</a></div>`;
+  ['prev','next','help','reload','fs'].forEach(x=>$(x).disabled=true);
+}else{
+  document.title=g.ad+' · BİLSEM Oyun Merkezi';
+  $('em').textContent=g.emoji;$('ad').textContent=g.ad;$('yapan').textContent=g.yapan?'Yapan: '+g.yapan:'Bakırköy BİLSEM';
+  over.style.setProperty('--kapak',`url("kapaklar/${g.slug}.webp")`);over.classList.add('cover');
+  fit();panel(true);
+  const go=d=>{const n=list[(i+d+list.length)%list.length];location.href='oyna.html?o='+encodeURIComponent(n.slug)};
+  $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+  $('help').onclick=()=>panel(false);
+  $('reload').onclick=()=>{loaded=true;over.hidden=true;game.src='about:blank';setTimeout(()=>{game.src=g.slug+'/index.html'},50)};
+  $('fs').onclick=()=>{const el=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}};
+  game.addEventListener('load',()=>{if(loaded&&over.hidden)try{game.focus();game.contentWindow.focus()}catch(e){}});
+  stage.addEventListener('pointerdown',()=>{if(over.hidden)try{game.contentWindow.focus()}catch(e){}});
+}
+}
+</script>
+</body>
+</html>

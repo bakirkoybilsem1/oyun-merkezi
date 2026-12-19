@@ -1,14 +1,159 @@
 {
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/doruk-i-le-uzay-la-sonsuz-ucus",
+      "destination": "/oyna.html?o=doruk-ile-uzay-la-sonsuz-ucus",
+      "permanent": true
+    },
+    {
+      "source": "/deniz-zombi",
+      "destination": "/oyna.html?o=deniz-in-zombi-oyunu",
+      "permanent": true
+    },
+    {
+      "source": "/rise-of-kingdoms-mert",
+      "destination": "/oyna.html?o=mert-kralliklarin-yukselisi",
+      "permanent": true
+    },
+    {
+      "source": "/ben-yazarim-o-da-soyler",
+      "destination": "/oyna.html?o=ali-ben-yazarim-o-da-soyler",
+      "permanent": true
+    },
+    {
+      "source": "/eren-tower-defense",
+      "destination": "/oyna.html?o=eren-stratejik-tower-defense",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-arena",
+      "destination": "/oyna.html?o=eymen-arena-guncel",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-engine",
+      "destination": "/oyna.html?o=eymen-engine-guncel",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-kral",
+      "destination": "/oyna.html?o=eymen-kral-v6-1-guncel",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-zombi-defans",
+      "destination": "/oyna.html?o=eymen-zombi-30-gunluk-savas-guncel",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-zombi-guncelleme",
+      "destination": "/oyna.html?o=eymen-zombi-30-gunluk-savas-guncel",
+      "permanent": true
+    },
+    {
+      "source": "/gokcegul-sisli-vadi",
+      "destination": "/oyna.html?o=gokcegul-un-sisli-vadisi",
+      "permanent": true
+    },
+    {
+      "source": "/gokce-nin-sisli-vadisi",
+      "destination": "/oyna.html?o=gokcegul-un-sisli-vadisi",
+      "permanent": true
+    },
+    {
+      "source": "/efe-nin-dunyasi",
+      "destination": "/oyna.html?o=efe-bs-2",
+      "permanent": true
+    },
+    {
+      "source": "/doruk-i-le-uzay-la-sonsuz-ucus/index.html",
+      "destination": "/doruk-ile-uzay-la-sonsuz-ucus/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/deniz-zombi/index.html",
+      "destination": "/deniz-in-zombi-oyunu/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/rise-of-kingdoms-mert/index.html",
+      "destination": "/mert-kralliklarin-yukselisi/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/ben-yazarim-o-da-soyler/index.html",
+      "destination": "/ali-ben-yazarim-o-da-soyler/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eren-tower-defense/index.html",
+      "destination": "/eren-stratejik-tower-defense/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-arena/index.html",
+      "destination": "/eymen-arena-guncel/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-engine/index.html",
+      "destination": "/eymen-engine-guncel/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-kral/index.html",
+      "destination": "/eymen-kral-v6-1-guncel/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-zombi-defans/index.html",
+      "destination": "/eymen-zombi-30-gunluk-savas-guncel/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/eymen-zombi-guncelleme/index.html",
+      "destination": "/eymen-zombi-30-gunluk-savas-guncel/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/gokcegul-sisli-vadi/index.html",
+      "destination": "/gokcegul-un-sisli-vadisi/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/gokce-nin-sisli-vadisi/index.html",
+      "destination": "/gokcegul-un-sisli-vadisi/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/efe-nin-dunyasi/index.html",
+      "destination": "/efe-bs-2/index.html",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/ac", "destination": "/ac/index.html" },
-    { "source": "/:oyun", "destination": "/:oyun/index.html" }
+    {
+      "source": "/ac",
+      "destination": "/ac/index.html"
+    },
+    {
+      "source": "/:oyun",
+      "destination": "/:oyun/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "ALLOWALL" },
-        { "key": "Content-Security-Policy", "value": "frame-ancestors *" }
+        {
+          "key": "X-Frame-Options",
+          "value": "ALLOWALL"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors *"
+        }
       ]
     }
   ]
