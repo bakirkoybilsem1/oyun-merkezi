@@ -67,7 +67,7 @@ button:focus-visible,a.btn:focus-visible{outline:3px solid var(--sun);outline-of
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const list=window.OYUNLAR||[];
+const list=(window.OYUNLAR||[]).filter(g=>g&&g.slug&&g.ad);
 const params=new URLSearchParams(location.search);
 const slug=(params.get('o')||params.get('oyun')||'').toLowerCase();
 const i=list.findIndex(g=>g.slug===slug);

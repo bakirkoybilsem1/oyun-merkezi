@@ -210,19 +210,6 @@
     "iki_oyuncu": false
   },
   {
-    "slug": "pera-nin-bahcesi",
-    "ad": "Çiçek Bahçesi Bilgi Yarışması",
-    "yapan": "Pera",
-    "kategori": "Bilgi Yarışması",
-    "emoji": "🌸",
-    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
-    "kontrol": "Fare ile cevap seç.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
     "slug": "eymen-demi-rci-kral-guncel",
     "ad": "Demirci Kral",
     "yapan": "Eymen",
@@ -633,19 +620,6 @@
     "iki_oyuncu": false
   },
   {
-    "slug": "cunku-bir-oyun",
-    "ad": "Şakşak Arena",
-    "yapan": "",
-    "kategori": "Strateji",
-    "emoji": "🛡️",
-    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
-    "kontrol": "Fare ile savaşçı seç ve savaş.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
     "slug": "eren-patates-click",
     "ad": "Top Simülatörü",
     "yapan": "Eren",
@@ -653,19 +627,6 @@
     "emoji": "⚽",
     "aciklama": "Topları topla, envanterini yönet, marketten daha iyilerini al.",
     "kontrol": "Fare ile topla ve satın al.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
-    "slug": "ali-ucak-simulatoru",
-    "ad": "Uçak Simülatörü 1.000.000",
-    "yapan": "Ali",
-    "kategori": "Tıklama",
-    "emoji": "✈️",
-    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
-    "kontrol": "Fare ile tıkla ve geliştir.",
     "olcek": null,
     "klavye": false,
     "uc_boyut": false,
@@ -688,6 +649,19 @@
     "iki_oyuncu": false
   },
   {
+    "slug": "ali-ucak-simulatoru",
+    "ad": "Uçak Simülatörü 1.000.000",
+    "yapan": "Ali",
+    "kategori": "Tıklama",
+    "emoji": "✈️",
+    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
+    "kontrol": "Fare ile tıkla ve geliştir.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
     "slug": "eymen-arena-guncel",
     "ad": "Voxel Arena",
     "yapan": "Eymen",
@@ -703,11 +677,11 @@
   {
     "slug": "yanki-takimadalari",
     "ad": "Yankı Takımadaları",
-    "yapan": "",
-    "kategori": "Diğer",
-    "emoji": "🕹️",
-    "aciklama": "Bakırköy BİLSEM öğrencisinin yeni oyunu.",
-    "kontrol": "Oyunun kendi ekranındaki talimatları izle.",
+    "yapan": "Atölye ekibi",
+    "kategori": "Macera",
+    "emoji": "🔔",
+    "aciklama": "Seslerin taşa dönüştüğü adalarda konuşamayan Lal'le 8 zorlu bölüm ve 3 farklı son.",
+    "kontrol": "Her bölümün kendi kontrolleri ekranda yazar · Fare ve ok tuşları",
     "olcek": null,
     "klavye": false,
     "uc_boyut": false,
@@ -751,6 +725,32 @@
       780,
       700
     ],
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "pera-nin-bahcesi",
+    "ad": "Çiçek Bahçesi Bilgi Yarışması",
+    "yapan": "Pera",
+    "kategori": "Bilgi Yarışması",
+    "emoji": "🌸",
+    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
+    "kontrol": "Fare ile cevap seç.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "cunku-bir-oyun",
+    "ad": "Şakşak Arena",
+    "yapan": "",
+    "kategori": "Strateji",
+    "emoji": "🛡️",
+    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
+    "kontrol": "Fare ile savaşçı seç ve savaş.",
+    "olcek": null,
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false

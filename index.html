@@ -32,6 +32,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cta button{min-height:50px;border-radius:14px;border:0;padding:0 20px;font:700 18px Fredoka,sans-serif;cursor:pointer}
 .cta .rnd{background:var(--sun);color:#1a1300}
 .cta .all{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.cta .bal{background:var(--pink);color:#2a0016}
 .mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-4deg)}
 .mosaic img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .mosaic img:nth-child(3n+2){transform:translateY(18px)}
@@ -44,7 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <h1>BİLSEM <span>Oyun Merkezi</span></h1>
       <p>Öğrencilerimizin kendi hikâyeleriyle tasarladığı oyunlar. Bir oyun seç, kurulum yok, hemen tarayıcında oyna.</p>
       <div class="stats" id="stats"></div>
-      <div class="cta"><button class="rnd" id="rnd">🎲 Rastgele oyun</button><button class="all" id="toAll">Tüm oyunlar ↓</button></div>
+      <div class="cta"><button class="rnd" id="rnd">🎲 Rastgele oyun</button><button class="bal" id="balBtn">🎈 Balon yakala</button><button class="all" id="toAll">Tüm oyunlar ↓</button></div>
     </div>
     <div class="mosaic" id="mosaic" aria-hidden="true"></div>
   </div>
@@ -97,6 +98,32 @@ footer{border-top:1px solid var(--line);color:var(--soft);text-align:center;padd
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 </main>
+
+<style>
+#balon{position:fixed;inset:0;z-index:50;display:none;overflow:hidden;background:linear-gradient(180deg,#1b1650 0%,#3b2a7a 55%,#ff8a65 100%)}
+#balon.on{display:block}
+#balon .ust{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;color:#fff}
+#balon .ust h2{font-size:clamp(22px,3vw,30px)}
+#balon .ust p{margin:2px 0 0;color:#e8e3ff;font-weight:700}
+#balon .ust div:last-child{display:flex;gap:8px}
+#balon .ust button{min-height:44px;border-radius:12px;border:0;padding:0 14px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+#balon .ust button.k{background:#fff;color:#1b1650}
+#balon .dag{position:absolute;left:0;right:0;bottom:0;height:90px;background:#120e33;clip-path:polygon(0 60%,12% 30%,24% 55%,38% 20%,52% 50%,66% 25%,80% 55%,92% 35%,100% 50%,100% 100%,0 100%);z-index:1}
+.bln{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;width:110px;margin-left:-55px;transition:transform .15s;will-change:left,top}
+.bln .b{width:92px;height:104px;border-radius:50% 50% 46% 46%;display:grid;place-items:center;font-size:36px;box-shadow:inset -10px -14px 0 rgba(0,0,0,.14),0 10px 26px rgba(0,0,0,.3);position:relative}
+.bln .b::before{content:'';position:absolute;top:14px;left:20px;width:20px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-30deg)}
+.bln .b::after{content:'';position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:inherit}
+.bln svg{display:block}
+.bln span{font-weight:800;font-size:13px;text-align:center;line-height:1.2;background:rgba(0,0,0,.45);border-radius:8px;padding:3px 7px;margin-top:2px}
+.bln.dur{transform:scale(1.2);z-index:4}
+.bln.dur span{background:#ffd23f;color:#1a1300}
+.bln:focus-visible{outline:none}.bln:focus-visible .b{outline:3px solid #ffd23f;outline-offset:3px}
+</style>
+<div id="balon" role="dialog" aria-modal="true" aria-label="Balon yakala">
+  <div class="ust"><div><h2>🎈 Balon yakala</h2><p>Bir balonun üzerine gel, durunca tıkla: oyun açılır!</p></div><div><button id="balYeni">Yeni balonlar</button><button class="k" id="balKapat" aria-label="Kapat">Kapat ✕</button></div></div>
+  <div id="balAlan"></div>
+  <div class="dag"></div>
+</div>
 <footer>Bakırköy BİLSEM Dijital Oyun Tasarlama Atölyesi · Oyunlar öğrencilerimizin emeğidir.</footer>
 
 <script src="oyunlar.js"></script>
@@ -104,7 +131,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);text-align:center;padd
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L=window.OYUNLAR||[];
+const L=(window.OYUNLAR||[]).filter(g=>g&&g.slug&&g.ad);
 const RENK={'Aksiyon':'#ff6b6b','Arcade':'#3ee6a8','Macera':'#ffb347','Strateji':'#7fb6ff','Simülasyon':'#c39bff','Bilgi Yarışması':'#ffd23f','Bulmaca':'#ff9de2','Spor ve Yarış':'#6ef0ff','Tıklama':'#b8f36b','Diğer':'#d9d4ff'};
 const kats=['Tümü',...Object.keys(RENK).filter(k=>L.some(g=>g.kategori===k))];
 const tr=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
@@ -130,6 +157,28 @@ $('noKey').onclick=()=>{st.nk=!st.nk;draw()};
 $('rnd').onclick=()=>{const g=L[Math.floor(Math.random()*L.length)];location.href=url(g)};
 $('toAll').onclick=()=>$('all').scrollIntoView({behavior:'smooth'});
 draw();
+
+// ---- Balon yakala modu ----
+const BRENK=['#ff6b6b','#ffd23f','#3ee6a8','#6ec3ff','#c39bff','#ff9de2','#ffb347','#b8f36b'];
+let B=[],raf=0;const az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function balonKur(){
+  const n=Math.min(10,L.length),sec=[...L].sort(()=>Math.random()-.5).slice(0,n);
+  $('balAlan').innerHTML=sec.map((g,i)=>`<a class="bln" href="${url(g)}" data-i="${i}"><div class="b" style="background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),${BRENK[i%8]} 38%);border-top-color:${BRENK[i%8]};color:${BRENK[i%8]}"><span style="all:unset;font-size:36px">${esc(g.emoji)}</span></div><svg width="20" height="34"><path d="M10 0 Q4 17 10 34" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none"/></svg><span>${esc(g.ad)}</span></a>`).join('');
+  B=[...$('balAlan').children].map((el,i)=>({el,x:8+(i/n)*84+Math.random()*4,y:30+Math.random()*55,vx:(Math.random()-.5)*.06,vy:-.04-Math.random()*.05,w:Math.random()*6,dur:false}));
+  B.forEach(b=>{b.el.onpointerenter=b.el.onfocus=()=>{b.dur=true;b.el.classList.add('dur')};b.el.onpointerleave=b.el.onblur=()=>{b.dur=false;b.el.classList.remove('dur')};});
+  ciz();
+}
+function ciz(){B.forEach(b=>{b.el.style.left=b.x+'%';b.el.style.top=b.y+'%';b.el.querySelector('.b').style.transform=`rotate(${Math.sin(b.w)*5}deg)`})}
+function dongu(){
+  B.forEach(b=>{b.w+=.03;if(b.dur)return;b.vx+=(Math.random()-.5)*.004;b.vx=Math.max(-.08,Math.min(.08,b.vx));b.x+=b.vx;b.y+=b.vy;
+    if(b.x<4||b.x>92)b.vx*=-1;if(b.y<-18){b.y=100;b.x=8+Math.random()*84}});
+  ciz();raf=requestAnimationFrame(dongu);
+}
+function balonAc(){$('balon').classList.add('on');document.body.style.overflow='hidden';balonKur();if(!az)raf=requestAnimationFrame(dongu);$('balKapat').focus()}
+function balonKapat(){$('balon').classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);$('balBtn').focus()}
+$('balBtn').onclick=balonAc;$('balKapat').onclick=balonKapat;$('balYeni').onclick=balonKur;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('balon').classList.contains('on'))balonKapat()});
+if(location.hash==='#balon')balonAc();
 }
 </script>
 </body>
