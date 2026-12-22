@@ -68,6 +68,19 @@
     "iki_oyuncu": false
   },
   {
+    "slug": "deniz-in-dibinde",
+    "ad": "AquaMaster: Marmara",
+    "yapan": "",
+    "kategori": "Diğer",
+    "emoji": "🌟",
+    "aciklama": "Bakırköy BİLSEM öğrencisinin yeni oyunu.",
+    "kontrol": "Oyunun kendi ekranındaki talimatları izle.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
     "slug": "omer-ege-nin-aslan-oyunu",
     "ad": "Aslan Büyüt",
     "yapan": "Ömer Ege",
@@ -206,6 +219,19 @@
       500
     ],
     "klavye": true,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "pera-nin-bahcesi",
+    "ad": "Çiçek Bahçesi Bilgi Yarışması",
+    "yapan": "Pera",
+    "kategori": "Bilgi Yarışması",
+    "emoji": "🌸",
+    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
+    "kontrol": "Fare ile cevap seç.",
+    "olcek": null,
+    "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
   },
@@ -620,6 +646,19 @@
     "iki_oyuncu": false
   },
   {
+    "slug": "cunku-bir-oyun",
+    "ad": "Şakşak Arena",
+    "yapan": "",
+    "kategori": "Strateji",
+    "emoji": "🛡️",
+    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
+    "kontrol": "Fare ile savaşçı seç ve savaş.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
     "slug": "eren-patates-click",
     "ad": "Top Simülatörü",
     "yapan": "Eren",
@@ -627,6 +666,19 @@
     "emoji": "⚽",
     "aciklama": "Topları topla, envanterini yönet, marketten daha iyilerini al.",
     "kontrol": "Fare ile topla ve satın al.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "ali-ucak-simulatoru",
+    "ad": "Uçak Simülatörü 1.000.000",
+    "yapan": "Ali",
+    "kategori": "Tıklama",
+    "emoji": "✈️",
+    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
+    "kontrol": "Fare ile tıkla ve geliştir.",
     "olcek": null,
     "klavye": false,
     "uc_boyut": false,
@@ -644,19 +696,6 @@
       560,
       760
     ],
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
-    "slug": "ali-ucak-simulatoru",
-    "ad": "Uçak Simülatörü 1.000.000",
-    "yapan": "Ali",
-    "kategori": "Tıklama",
-    "emoji": "✈️",
-    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
-    "kontrol": "Fare ile tıkla ve geliştir.",
-    "olcek": null,
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
@@ -725,32 +764,6 @@
       780,
       700
     ],
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
-    "slug": "pera-nin-bahcesi",
-    "ad": "Çiçek Bahçesi Bilgi Yarışması",
-    "yapan": "Pera",
-    "kategori": "Bilgi Yarışması",
-    "emoji": "🌸",
-    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
-    "kontrol": "Fare ile cevap seç.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
-    "slug": "cunku-bir-oyun",
-    "ad": "Şakşak Arena",
-    "yapan": "",
-    "kategori": "Strateji",
-    "emoji": "🛡️",
-    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
-    "kontrol": "Fare ile savaşçı seç ve savaş.",
-    "olcek": null,
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
