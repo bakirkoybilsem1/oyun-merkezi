@@ -349,6 +349,19 @@
     "iki_oyuncu": true
   },
   {
+    "slug": "hasan-kagan-xok",
+    "ad": "Hasan Kağan'ın XOK",
+    "yapan": "",
+    "kategori": "Diğer",
+    "emoji": "🏆",
+    "aciklama": "Bakırköy BİLSEM öğrencisinin yeni oyunu.",
+    "kontrol": "Oyunun kendi ekranındaki talimatları izle.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
     "slug": "m-yusuf-un-hayatta-kalma-savasi",
     "ad": "Hayatta Kalma Savaşı",
     "yapan": "M. Yusuf",
