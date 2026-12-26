@@ -68,6 +68,19 @@
     "iki_oyuncu": false
   },
   {
+    "slug": "ali-kerem-neon-sehir",
+    "ad": "Ali Kerem'in Neon Şehri",
+    "yapan": "Ali Kerem",
+    "kategori": "Aksiyon",
+    "emoji": "🌃",
+    "aciklama": "Neon ışıklı gece şehrinde arabanla gez, bankalardan altın topla, polisten kaç ve garajda arabanı boyayıp modifiye et.",
+    "kontrol": "W/S gaz-fren · A/D direksiyon · Boşluk el freni · F arabaya bin/in · Shift koş · Yayayken Boşluk/tık ateş, 1–3 silah, E dükkân",
+    "olcek": null,
+    "klavye": true,
+    "uc_boyut": true,
+    "iki_oyuncu": false
+  },
+  {
     "slug": "omer-ege-nin-aslan-oyunu",
     "ad": "Aslan Büyüt",
     "yapan": "Ömer Ege",
@@ -210,19 +223,6 @@
     "iki_oyuncu": false
   },
   {
-    "slug": "pera-nin-bahcesi",
-    "ad": "Çiçek Bahçesi Bilgi Yarışması",
-    "yapan": "Pera",
-    "kategori": "Bilgi Yarışması",
-    "emoji": "🌸",
-    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
-    "kontrol": "Fare ile cevap seç.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
     "slug": "eymen-demi-rci-kral-guncel",
     "ad": "Demirci Kral",
     "yapan": "Eymen",
@@ -347,6 +347,19 @@
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": true
+  },
+  {
+    "slug": "hasan-kagan-xok",
+    "ad": "Hasan Kağan'ın XOK",
+    "yapan": "Hasan Kağan",
+    "kategori": "Macera",
+    "emoji": "🛹",
+    "aciklama": "Rampalar, köprüler, teraslar ve lastik yığınlarıyla dolu 3D arenada serbestçe koş, zıpla ve kay.",
+    "kontrol": "Oyuna Başla'ya tıkla · W A S D hareket · Fare ile bak · Boşluk zıpla · Shift/C kay · Esc menü",
+    "olcek": null,
+    "klavye": true,
+    "uc_boyut": true,
+    "iki_oyuncu": false
   },
   {
     "slug": "m-yusuf-un-hayatta-kalma-savasi",
@@ -510,19 +523,6 @@
     "iki_oyuncu": false
   },
   {
-    "slug": "ali-kerem-in-neon-sehri",
-    "ad": "Neon Şehir",
-    "yapan": "",
-    "kategori": "Diğer",
-    "emoji": "🧩",
-    "aciklama": "Bakırköy BİLSEM öğrencisinin yeni oyunu.",
-    "kontrol": "Oyunun kendi ekranındaki talimatları izle.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
     "slug": "elif-i-kra-oyunu",
     "ad": "Nevermore: Sonsuz Karanlık",
     "yapan": "Elif İkra",
@@ -659,19 +659,6 @@
     "iki_oyuncu": false
   },
   {
-    "slug": "cunku-bir-oyun",
-    "ad": "Şakşak Arena",
-    "yapan": "",
-    "kategori": "Strateji",
-    "emoji": "🛡️",
-    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
-    "kontrol": "Fare ile savaşçı seç ve savaş.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
     "slug": "eren-patates-click",
     "ad": "Top Simülatörü",
     "yapan": "Eren",
@@ -679,19 +666,6 @@
     "emoji": "⚽",
     "aciklama": "Topları topla, envanterini yönet, marketten daha iyilerini al.",
     "kontrol": "Fare ile topla ve satın al.",
-    "olcek": null,
-    "klavye": false,
-    "uc_boyut": false,
-    "iki_oyuncu": false
-  },
-  {
-    "slug": "ali-ucak-simulatoru",
-    "ad": "Uçak Simülatörü 1.000.000",
-    "yapan": "Ali",
-    "kategori": "Tıklama",
-    "emoji": "✈️",
-    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
-    "kontrol": "Fare ile tıkla ve geliştir.",
     "olcek": null,
     "klavye": false,
     "uc_boyut": false,
@@ -709,6 +683,19 @@
       560,
       760
     ],
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "ali-ucak-simulatoru",
+    "ad": "Uçak Simülatörü 1.000.000",
+    "yapan": "Ali",
+    "kategori": "Tıklama",
+    "emoji": "✈️",
+    "aciklama": "Kırmızı tuşa bas, para kazan, motorunu geliştir ve uçak filonu büyüt.",
+    "kontrol": "Fare ile tıkla ve geliştir.",
+    "olcek": null,
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
@@ -777,6 +764,32 @@
       780,
       700
     ],
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "pera-nin-bahcesi",
+    "ad": "Çiçek Bahçesi Bilgi Yarışması",
+    "yapan": "Pera",
+    "kategori": "Bilgi Yarışması",
+    "emoji": "🌸",
+    "aciklama": "20 soruda çiçekleri ne kadar tanıdığını gör.",
+    "kontrol": "Fare ile cevap seç.",
+    "olcek": null,
+    "klavye": false,
+    "uc_boyut": false,
+    "iki_oyuncu": false
+  },
+  {
+    "slug": "cunku-bir-oyun",
+    "ad": "Şakşak Arena",
+    "yapan": "",
+    "kategori": "Strateji",
+    "emoji": "🛡️",
+    "aciklama": "Savaşçılarını seç, ordunu kur, kupaları topla.",
+    "kontrol": "Fare ile savaşçı seç ve savaş.",
+    "olcek": null,
     "klavye": false,
     "uc_boyut": false,
     "iki_oyuncu": false
