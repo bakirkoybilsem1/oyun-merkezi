@@ -130,7 +130,7 @@ for(const c of cops){if(c.hp<=0)continue;const rx=c.x-ox,rz=c.z-oz,al=rx*dx+rz*d
 if(al>0&&al<L&&pd<(w.sp>.1?3:1.8)){c.hp-=w.dmg;if(c.hp<=0){money+=150;toast('Polis aracı etkisiz +$150',1200)}}}
 tr.geometry.setFromPoints([new THREE.Vector3(ox,1.4,oz),new THREE.Vector3(ox+dx*L,1.2,oz+dz*L)]);tr.visible=true;trT=.07;
 try{const ac=window.ac,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=90;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}catch(e){}}
-function shopMenu(){('menu').innerHTML=`<h2style="color:#ff7a3d">SilahDükkânı</h2><p>Bakiye:<bstyle="color:var(--gold)">money</b></p>`+WP.map((w,i)=>`<h3>{w.n}</h3><button onclick="gbuy(i,0)">{gun.own[i]?'Elinde':'Satın al $'+w.p}</button><button onclick="gbuy(${i},1)">+${w.pk} mermi $${w.ap}</button> <small>Mermi: ${gun.ammo[i]}</small>`).join('')+`<br><br><button onclick="gbuy(0,2)" style="background:var(--gold);color:#111;font-weight:700">Dükkândan çık</button>`}
+function shopMenu(){$('menu').innerHTML=`<h2 style="color:#ff7a3d">Silah Dükkânı</h2><p>Bakiye: <b style="color:var(--gold)">$${money.toLocaleString('tr-TR')}</b></p>`+WP.map((w,i)=>`<h3>${w.n}</h3><button onclick="gbuy(${i},0)">${gun.own[i]?'Elinde':'Satın al $'+w.p}</button><button onclick="gbuy(${i},1)">+${w.pk} mermi $${w.ap}</button> <small>Mermi: ${gun.ammo[i]}</small>`).join('')+`<br><br><button onclick="gbuy(0,2)" style="background:var(--gold);color:#111;font-weight:700">Dükkândan çık</button>`}
 function gbuy(i,k){if(k===2){$('menu').style.display='none';mode='foot';return}const w=WP[i];
 if(k===0){if(gun.own[i])return;if(money<w.p){toast('Yetersiz bakiye!');return}money-=w.p;gun.own[i]=1;gun.ammo[i]+=w.pk;if(gun.cur<0)gun.cur=i}
 else{if(!gun.own[i]){toast('Önce silahı al');return}if(money<w.ap){toast('Yetersiz bakiye!');return}money-=w.ap;gun.ammo[i]+=w.pk}
@@ -174,11 +174,11 @@ if(k==='e'){if(mods.eng>=3)toast('Motor en üst seviyede');else if(money>=600){m
 if(k==='x'){$('menu').style.display='none';mode='car';me.v=6;return}applyMods();menu()}
 function buy(key,p){if(own[key])return 1;if(money<p){toast('Yetersiz bakiye!');return 0}money-=p;own[key]=1;return 1}
 function menu(){const C=['#e63946','#f4a261','#ffd60a','#2a9d8f','#3a86ff','#8338ec','#ff4fa3','#f1f1f1','#111111','#7a7a7a'],W=['#222222','#f1f1f1','#ffd60a','#ff3d9a'];
-const sw=(a,l)=>l.map(c=>`<button class="sw (a==='c'?mods.color:mods.wheel)===c?'on':''"style="background:{c}" onclick="ui('a','{c}')" aria-label="${c}"></button>`).join('');
-('menu').innerHTML=`<h2>Pay'n'Spray</h2><p>Bakiye:<bstyle="color:var(--gold)">money</b></p><h3>Boya(ücretsiz)</h3>{sw('c',C)}<h3>Jant</h3>${sw('w',W)}
-<h3>Kasa modeli</h3>${STY.map((s,i)=>`<button class="${mods.st===i?'on':''}" onclick="ui('s',i)">{s.n}${own['st'+i]||!i?'':' $500'}</button>`).join('')}
-<h3>Spoiler</h3><button class="mods.sp?'on':''"onclick="ui('p',0)">{mods.sp?'Açık':'Kapalı'}${own.sp?'':' $300'}</button>
-<h3>Zemin neonu</h3>${['Yok','Mavi','Pembe','Yeşil'].map((n,i)=>`<button class="${mods.ne===i?'on':''}" onclick="ui('n',i)">{n}</button>`).join('')}${own.ne?'':'<br><small>İlk satın alma $400</small>'}
+const sw=(a,l)=>l.map(c=>`<button class="sw ${(a==='c'?mods.color:mods.wheel)===c?'on':''}" style="background:${c}" onclick="ui('${a}','${c}')" aria-label="${c}"></button>`).join('');
+$('menu').innerHTML=`<h2>Pay 'n' Spray</h2><p>Bakiye: <b style="color:var(--gold)">$${money.toLocaleString('tr-TR')}</b></p><h3>Boya (ücretsiz)</h3>${sw('c',C)}<h3>Jant</h3>${sw('w',W)}
+<h3>Kasa modeli</h3>${STY.map((s,i)=>`<button class="${mods.st===i?'on':''}" onclick="ui('s',${i})">${s.n}${own['st'+i]||!i?'':' $500'}</button>`).join('')}
+<h3>Spoiler</h3><button class="${mods.sp?'on':''}" onclick="ui('p',0)">${mods.sp?'Açık':'Kapalı'}${own.sp?'':' $300'}</button>
+<h3>Zemin neonu</h3>${['Yok','Mavi','Pembe','Yeşil'].map((n,i)=>`<button class="${mods.ne===i?'on':''}" onclick="ui('n',${i})">${n}</button>`).join('')}${own.ne?'':'<br><small>İlk satın alma $400</small>'}
 <h3>Motor (${mods.eng}/3)</h3><button onclick="ui('e',0)">Motoru güçlendir $600</button><br><br><button id="exit" onclick="ui('x',0)" style="background:var(--gold);color:#111;font-weight:700">Garajdan çık</button>`}
 // ---- olay
 function fail(t){const b=$('big');b.textContent=t;b.style.display='block';setTimeout(()=>b.style.display='none',2600);
@@ -230,7 +230,7 @@ if(g.on&&mode==='foot'&&Math.hypot(foot.x-g.m.position.x,foot.z-g.m.position.z)<
 if(!b.alarm){b.alarm=1;setWanted(Math.max(wanted,3));toast('ALARM ÇALIYOR! Polis yolda!',3000)}b.cool=b.bg.every(x=>!x.on)?90:0}});
 if(b.cool>0){b.cool-=dt;if(b.cool<=0){b.bg.forEach(g=>g.on=1);b.alarm=0}}}
 // HUD
-('money').textContent=''+money.toLocaleString('tr-TR');('gun').textContent=gun.cur>=0?WP[gun.cur].n+'·'+gun.ammo[gun.cur]+'mermi':'';('hp').style.width=Math.max(0,mode==='foot'?foot.hp:me.hp)+'%';
+$('money').textContent='$'+money.toLocaleString('tr-TR');$('gun').textContent=gun.cur>=0?WP[gun.cur].n+' · '+gun.ammo[gun.cur]+' mermi':'';$('hp').style.width=Math.max(0,mode==='foot'?foot.hp:me.hp)+'%';
 let h='';if(mode==='foot')h=Math.hypot(foot.x-me.x,foot.z-me.z)<5?'F: Arabaya bin':'';else if(mode==='car')h=Math.abs(me.v)<6?'F: Arabadan in':'';
 if(inB&&mode==='foot'&&inB.bg.some(g=>g.on))h='Çantaları ve kasadaki altınları topla! Tezgâhın arkasına geçebilirsin.';
 else if(wanted>0&&mode!=='spray'&&mode!=='menu')h+=(h?' · ':'')+'Polisi atlat, pembe ışıklı Pay \'n\' Spray\'e gir!';
