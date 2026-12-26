@@ -177,7 +177,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const L=(window.OYUNLAR||[]).filter(g=>g&&g.slug&&g.ad);
 const RENK={'Aksiyon':'#ff6b6b','Arcade':'#3ee6a8','Macera':'#ffb347','Strateji':'#7fb6ff','Simülasyon':'#c39bff','Bilgi Yarışması':'#ffd23f','Bulmaca':'#ff9de2','Spor ve Yarış':'#6ef0ff','Tıklama':'#b8f36b','Diğer':'#d9d4ff'};
 const kats=['Tümü',...Object.keys(RENK).filter(k=>L.some(g=>g.kategori===k))];
-const tr=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const tr=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[\s'’·:\-_.,!]+/g,'');
 let st={k:'Tümü',q:'',nk:false};
 try{Object.assign(st,JSON.parse(sessionStorage.getItem('om-filtre')||'{}'))}catch(e){}
 $('stats').innerHTML=`<div><b>${L.length}</b>oyun</div><div><b>${kats.length-1}</b>kategori</div><div><b>${L.filter(g=>!g.klavye).length}</b>klavyesiz oyun</div>`;
@@ -189,7 +189,7 @@ function draw(){
   try{sessionStorage.setItem('om-filtre',JSON.stringify(st))}catch(e){}
   chips();$('noKey').setAttribute('aria-pressed',st.nk);
   const q=tr(st.q.trim());
-  const R=L.filter(g=>(st.k==='Tümü'||g.kategori===st.k)&&(!st.nk||!g.klavye)&&(!q||tr(g.ad+' '+g.yapan+' '+g.kategori+' '+g.aciklama).includes(q)));
+  const R=L.filter(g=>(st.k==='Tümü'||g.kategori===st.k)&&(!st.nk||!g.klavye)&&(!q||tr(g.ad+' '+g.yapan+' '+g.kategori+' '+g.aciklama+' '+g.slug).includes(q)));
   $('count').textContent=R.length===L.length?`${L.length} oyun`:`${R.length} / ${L.length} oyun gösteriliyor`;
   $('grid').innerHTML=R.length?R.map(g=>`<a class="card" href="${url(g)}"><div class="thumb"><img src="kapaklar/${g.slug}.webp" alt="${esc(g.ad)} oyunundan bir görüntü" loading="lazy" onerror="this.remove()"><span class="play">▶ Oyna</span><span class="em">${esc(g.emoji)}</span></div>
   <div class="body"><h3>${esc(g.ad)}</h3><div class="by">${g.yapan?esc(g.yapan):'Bakırköy BİLSEM'}</div><div class="desc">${esc(g.aciklama)}</div>
